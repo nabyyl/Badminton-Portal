@@ -365,11 +365,36 @@ body.kb #app{padding-bottom:24px}
 .czone{position:absolute;top:0;pointer-events:none;border-radius:18px;background:radial-gradient(ellipse 70% 45% at 50% 50%,rgba(255,120,20,.34),rgba(255,120,20,.08) 60%,transparent 80%);border:1px solid rgba(255,150,60,.25)}
 @media(prefers-reduced-motion:no-preference){.czone{animation:czone 2.4s ease-in-out infinite}@keyframes czone{0%,100%{opacity:.7}50%{opacity:1}}}
 .poster{font:700 clamp(58px,17vw,78px)/.98 Orbitron,Poppins,sans-serif!important;letter-spacing:.04em;padding-left:.04em}
+/* champion: compact glow, trophy */
+.czone{position:absolute;pointer-events:none;border:0!important;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,20,.38),rgba(255,120,20,.12) 55%,transparent 100%)!important;filter:blur(6px)}
+.champ{display:flex!important;align-items:center;gap:10px}
+.champ .tro{width:26px;height:26px;flex:none;filter:drop-shadow(0 1px 3px rgba(120,40,0,.45))}
+.champ span{display:block;min-width:0}
+.champ small{display:block;opacity:.92;font:600 11px Inter,sans-serif;letter-spacing:.01em}
+/* champions card */
+.chcard{border-color:rgba(255,190,90,.75)!important;background:linear-gradient(145deg,rgba(255,120,20,.28),rgba(14,40,110,.92) 55%)!important;box-shadow:0 0 0 1px rgba(255,170,60,.35),0 0 40px -6px rgba(255,130,30,.65)!important}
+.chh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.chi{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ff6a13,#ffb020);color:#fff;box-shadow:0 0 22px rgba(255,140,30,.8)}.chi svg{width:28px;height:28px}
+.chh h3{font:600 22px/1.15 Poppins,Inter,sans-serif;letter-spacing:-.01em}.chh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.chg{display:grid;gap:10px}@media(min-width:700px){.chg{grid-template-columns:1fr 1fr}}
+.chr{position:relative;padding:12px 14px;border-radius:16px;background:rgba(8,24,70,.55);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--c)}
+.che{font-size:13px;font-weight:700;color:var(--c)}.che .dot{margin-right:6px}
+.chw{font:600 18px/1.25 Poppins,Inter,sans-serif;margin:4px 0 2px;color:#fff}
+.chru{font-size:13.5px;color:var(--mute)}.chru b{color:#fff}
+.chyou{position:absolute;top:10px;right:12px;font-size:12px;font-weight:700;background:var(--shuttle);color:#fff;padding:3px 9px;border-radius:999px}
+@media(prefers-reduced-motion:no-preference){.chi{animation:champGlow 2.4s ease-in-out infinite}}
+.bracket .champ svg.tro{position:static;inset:auto;width:26px;height:26px}
+.chru b{white-space:nowrap}
+.bracket .champ{transform:translateY(-50%);flex-direction:column;justify-content:center;align-items:center!important;text-align:center;gap:4px!important;padding:12px 18px!important;min-width:150px}
+.bracket .champ span{text-align:center}
+.bracket .rh{text-align:center}
+.bracket .champ{width:auto;white-space:normal!important;min-width:0!important}
+.bracket .champ span{overflow-wrap:anywhere}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
 
-<div class="demo glass pill" id="demo">Preview<span class="devtag" id="devtag"></span> · clock <select id="clock" aria-label="Simulated time"><option value="">Now</option><option value="2026-12-11T16:20">Fri 4:20pm</option><option value="2026-12-11T20:40">Fri 8:40pm</option><option value="2026-12-12T09:05">Sat 9:05am</option><option value="2026-12-12T13:40">Sat 1:40pm</option></select><button id="pvReset" class="pvr" title="Clear all preview data">Reset</button></div>
+<div class="demo glass pill" id="demo">Preview<span class="devtag" id="devtag"></span> · clock <select id="clock" aria-label="Simulated time"><option value="">Now</option><option value="2026-12-11T16:20">Fri 4:20pm</option><option value="2026-12-11T20:40">Fri 8:40pm</option><option value="2026-12-12T09:05">Sat 9:05am</option><option value="2026-12-12T13:40">Sat 1:40pm</option><option value="2026-12-12T17:00">Sat 5:00pm · all done</option></select><button id="pvReset" class="pvr" title="Clear all preview data">Reset</button></div>
 
 <section id="signin">
   <div class="glass sicard">
@@ -447,6 +472,7 @@ const D={"events":{"MS":{"rounds":[{"r":"R16","m":[{"a":{"n":"Mohamed Ahzam","s"
 let RESULTS={},SCORES={},NOTES={},SETTINGS={announce:'',delay:0},OVR={},PEOPLE=[],ADMINS=['organiser@pension.gov.mv'];   /* SCORES: match no -> [games side A, games side B] */
 const PREVIEW_RESULTS={"2026-12-11T20:40":{1:"b",2:"b",3:"a",4:"a",5:"b",6:"a",7:"a",8:"b"},"2026-12-12T09:05":{1:"b",2:"b",3:"a",4:"a",5:"b",6:"a",7:"a",8:"b",9:"a",10:"b",11:"b",12:"b",13:"a",14:"a",15:"a",16:"b"}};
 PREVIEW_RESULTS["2026-12-12T13:40"]=Object.assign({},PREVIEW_RESULTS["2026-12-12T09:05"],{17:"a",18:"a",19:"a",20:"a",21:"a",22:"a",23:"b",24:"a",25:"a",26:"a",27:"a",28:"a",29:"b",30:"a",31:"b"});
+PREVIEW_RESULTS["2026-12-12T17:00"]=Object.assign({},PREVIEW_RESULTS["2026-12-12T13:40"],{32:"a",33:"b",34:"a",35:"a",36:"b",37:"a"});
 
 const EV={MS:"Men's Singles",WS:"Women's Singles",MD:"Mixed Doubles",WD:"Women's Doubles"};
 const RN={R16:"Round of 16",QF:"Quarter-final",SF:"Semi-final",F:"Final"};
@@ -493,7 +519,7 @@ function roads(p){
   }
   return out.sort((x,y)=>ts(x.steps[0].m)-ts(y.steps[0].m));
 }
-const oppTxt=o=>o.bye?'Bye':o.w?`Winner of M${o.n.slice(8)}`:o.n;
+const oppTxt=o=>o.bye?'–':o.w?`Winner of M${o.n.slice(8)}`:o.n;
 
 /* ---------- auth ---------- */
 let me=null,sb=null;
@@ -523,7 +549,9 @@ if(!preview){$('demo').style.display='none';
 async function live(u){
   const em=(u.email||'').toLowerCase();
   if(!em.endsWith('@'+CONFIG.domain)){enter({email:em});return}
-  const [{data:pl},{data:rs},{data:ad},{data:st},{data:ov}]=await Promise.all([sb.from('players').select('name').eq('email',em).maybeSingle(),sb.from('results').select('*'),sb.from('admins').select('email').eq('email',em).maybeSingle(),sb.from('settings').select('*'),sb.from('overrides').select('*')]);
+  const R5=await Promise.all([sb.from('players').select('name').eq('email',em).maybeSingle(),sb.from('results').select('*'),sb.from('admins').select('email').eq('email',em).maybeSingle(),sb.from('settings').select('*'),sb.from('overrides').select('*')]);
+  const [{data:pl},{data:rs},{data:ad},{data:st},{data:ov}]=R5,dbErr=R5.map((r,k)=>r.error?['players','results','admins','settings','overrides'][k]+': '+r.error.message:null).filter(Boolean);
+  if(dbErr.length){console.error('Database:',dbErr);setTimeout(()=>{const t=$('toast');t.textContent='Database problem: '+dbErr[0];t.classList.add('on');setTimeout(()=>t.classList.remove('on'),9000)},800)}
   loadRes(rs);loadSet(st);loadOvr(ov);
   if(ad)await loadPeople();
   const md=u.user_metadata||{};enter({email:em,name:pl?pl.name:null,display:md.full_name||md.name||null,admin:!!ad});
@@ -585,10 +613,20 @@ function courtNow(){const n=now(),open=D.sched.filter(m=>!RESULTS[m.no]);
   if(nx[1])h+=miniMatch(nx[1],'After that',mineM(nx[1]));
   return h||'<div class="empty">All matches are finished.</div>'}
 
+const TRO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z" fill="currentColor"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 12h3v3.5h-3zM8 19.5h8V18a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 0 8 18z" fill="currentColor"/></svg>';
+function champsCard(){
+  const rows=Object.keys(EV).map(k=>{const R=D.events[k].rounds,f=R[R.length-1].m[0].no,m=M[f],w=RESULTS[f];if(!w)return null;
+    const win=side(m[w]),ru=side(m[w==='a'?'b':'a']),sc=SCORES[f],nt=NOTES[f];
+    return {k,win:win.n,ru:ru.n,sc:sc?(w==='a'?sc[0]+'–'+sc[1]:sc[1]+'–'+sc[0]):nt||''}}).filter(Boolean);
+  if(!rows.length)return '';
+  const all=rows.length===4;
+  return `<section class="glass card span chcard"><div class="chh"><span class="chi">${TRO}</span><div><h3>${all?'Champions 2026':'Champions so far'}</h3><p>${all?'Congratulations to all our winners!':rows.length+' of 4 finals decided'}</p></div></div>
+  <div class="chg">${rows.map(r=>`<div class="chr" style="--c:var(--${r.k})"><div class="che"><i class="dot"></i>${EV[r.k]}</div><div class="chw">${esc(r.win).replace(' / ','<br>')}</div><div class="chru">Runner-up: ${esc(r.ru)}${r.sc?` · <b>${esc(r.sc)}</b>`:''}</div>${me.name&&names({n:r.win}).includes(me.name)?'<span class="chyou">That\'s you! 🎉</span>':''}</div>`).join('')}</div></section>`;
+}
 function home(){
   const el=$('v-home');
   if(!me.name){el.innerHTML=`${hi(me.display?fm(me.display):'')}<div class="chips"><span class="chip">${esc(me.email)}</span>${me.admin?'<span class="chip orgnote">Organiser</span>':''}</div>
-  <div class="grid">${a2hs()}<div class="glass card span"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div></div>`;return}
+  <div class="grid">${champsCard()}${a2hs()}<div class="glass card span"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div></div>`;return}
   const R=roads(me.name),all=R.flatMap(r=>r.steps.map(s=>({...s,ev:r.ev,partner:r.partner})));
   const open=all.filter(s=>!s.res).sort((x,y)=>ts(x.m)-ts(y.m));
   const next=open.find(s=>!s.cond&&ts(s.m)+15*6e4>now())||open.find(s=>!s.cond);
@@ -606,7 +644,7 @@ function home(){
       const st=s.res==='won'?`<span class="st wn">Won${scT}</span>`:s.res==='lost'?`<span class="st ls">Lost${scT}</span>`:s.cond?'<span class="st i">If you win</span>':'<span class="st c">Confirmed</span>';
       return `<li class="${cls}"><div class="r">${RN[s.m.r]} · ${s.m.day.slice(0,3)} ${fmt(s.m.t)}${st}</div><div class="w">M${s.m.no} · vs ${esc(oppTxt(s.opp))}</div></li>`}).join('')}</ol></div>`).join('');
   el.innerHTML=`${hi(fm(me.name))}<div class="chips">${R.map(r=>`<span class="chip" style="--c:var(--${r.ev})"><i></i>${EV[r.ev]}</span>`).join('')}</div>
-  <div class="grid">${a2hs()}${nextH}<div class="glass card"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div>
+  <div class="grid">${champsCard()}${a2hs()}${nextH}<div class="glass card"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div>
   <div class="glass card span"><div class="lbl">When to arrive</div><div class="arrive"><div><span>Friday 11 Dec</span><b>${firstOn('Fri 11 Dec')}</b></div><div><span>Saturday 12 Dec</span><b>${firstOn('Sat 12 Dec')}</b></div></div></div>
   <div class="span"><div class="lbl" style="margin:6px 4px 10px">Your road to the final</div><div class="road">${roadH}</div></div></div>`;
 }
@@ -614,7 +652,7 @@ function home(){
 function slotH(s,m,stack){const v=side(s),isMe=me.name&&names(v).includes(me.name);
   const lose=m&&m.no&&RESULTS[m.no]&&m[RESULTS[m.no]==='a'?'b':'a']===s;
   const c=v.bye?'bye':v.w?'tbd':isMe?'you':'';
-  const label=v.bye?'Bye':v.w?'Winner of M'+v.n.slice(8):v.n;
+  const label=v.bye?'–':v.w?'Winner of M'+v.n.slice(8):v.n;
   const txt=stack&&!v.bye&&!v.w&&label.includes(' / ')?`<span class="two">${label.split(' / ').map(esc).join('<br>')}</span>`:`<span>${esc(label)}</span>`;
   const sc=m&&m.no&&SCORES[m.no],nt=m&&m.no&&!sc&&NOTES[m.no],g=sc?(s===m.a?sc[0]:sc[1]):nt&&!lose?nt:null;
   return `<div class="slot ${c}${lose?' lose':''}">${txt}<span class="rt">${v.s?`<span class="sd">${v.s}</span>`:''}${g!=null?`<b class="g${lose?'':' gw'}">${g}</b>`:''}</span></div>`}
@@ -654,12 +692,12 @@ function draws(){
   const avail=Math.max(600,$('v-draws').clientWidth-34),G=sm?26:34,CWf=sm?170:190,W=sm?(dbl?204:192):Math.max(170,Math.min(dbl?240:228,Math.floor((avail-CWf-8)/R.length)-G)),SH=stack?40:30,BH=SH*2+2,slot=BH+(sm?30:34),top=sm?36:40;
   const n=R[0].m.length,H=n*slot+top+10,CW=CWf,width=R.length*(W+G)+CW+8;
   let boxes='',lines='';
-  R.forEach((rd,ri)=>{const x=ri*(W+G);boxes+=`<div class="rh r-${rd.r}" style="left:${x}px">${RN[rd.r]}</div>`;const span=slot*n/rd.m.length;
+  R.forEach((rd,ri)=>{const x=ri*(W+G);boxes+=`<div class="rh r-${rd.r}" style="left:${x}px;width:${W}px">${RN[rd.r]}</div>`;const span=slot*n/rd.m.length;
     rd.m.forEach((xm,i)=>{const m=full(xm),cy=top+span*(i+.5);
       boxes+=`<div class="bx r-${rd.r}${xm.bye?' byex':''}${meIn(m)?' isme':''}" style="left:${x}px;top:${cy-BH/2}px;width:${W}px">${m.no?`<div class="m">M${m.no} · ${m.day.slice(0,3)} ${fmt(m.t)}</div>`:''}${slotH(m.a,m,stack)}${slotH(m.b,m,stack)}</div>`;
       if(ri<R.length-1){const pcy=top+(slot*n/R[ri+1].m.length)*(Math.floor(i/2)+.5);lines+=`<path d="M${x+W} ${cy}H${x+W+G/2}V${pcy}H${x+W+G}"/>`}else lines+=`<path d="M${x+W} ${cy}H${x+W+G}"/>`})});
   const fin=R[R.length-1].m[0].no,ch=winnerOf(fin),cx=R.length*(W+G);
-  boxes=`<div class="czone" style="left:${cx-22}px;width:${CW+30}px;height:${H}px"></div>`+boxes;boxes+=`<div class="rh r-C" style="left:${cx}px">Champion</div><div class="champ" style="left:${cx}px;top:${top+slot*n/2-24}px;max-width:${CW}px"><small>${EV[drawEv]}</small>${esc(ch?ch.n:'Winner of M'+fin)}</div>`;
+  boxes=`<div class="czone" style="left:${cx-60}px;top:${top+slot*n/2-130}px;width:${CW+120}px;height:240px"></div>`+boxes;boxes+=`<div class="rh r-C" style="left:${cx}px;width:${CW}px">Champion</div><div class="champ" style="left:${cx}px;top:${top+slot*n/2}px;width:${CW}px"><svg class="tro" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z" fill="#fff"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10.5 12h3v3.5h-3zM8 19.5h8V18a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 0 8 18z" fill="#fff"/></svg><span><small>${EV[drawEv]} champion</small>${esc(ch?ch.n:'Winner of M'+fin)}</span></div>`;
   $('v-draws').innerHTML=`<div class="seg glass pill" role="group" aria-label="Event">${Object.keys(EV).map(k=>`<button data-e="${k}" aria-pressed="${k===drawEv}"><i class="dot" style="--c:var(--${k})"></i>${EV[k]}</button>`).join('')}</div>
   <div class="dhead"><h2>${EV[drawEv]}</h2><span>${e.entries} ${dbl?'pairs':'players'} · numbers in grey = seeds${me.name&&mine.includes(drawEv)?' · your matches are outlined in white':''}</span></div>
   ${sm?'<div class="swipe">← Swipe to see later rounds →</div>':''}<div class="glass bk"><div class="bracket${sm?' sm':''}${stack?' stk':''}" style="width:${width}px;height:${H}px"><svg width="${width}" height="${H}"><g fill="none" stroke="#a8d4ff" stroke-opacity=".9" stroke-width="2" style="filter:drop-shadow(0 0 3px rgba(120,190,255,.9))">${lines}</g></svg>${boxes}</div></div>`;
