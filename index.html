@@ -864,7 +864,7 @@ function mapCoords(u){u=u||'';let m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u
 function mapBox(){
   const v=IV('venue'),u=IV('map'),ok=/^https?:\/\//.test(u),c=mapCoords(u);
   const q=c?c.join(','):encodeURIComponent(v||'');
-  const src=`https://maps.google.com/maps?q=${q}&z=16&hl=en&output=embed`;
+  const src=`https://maps.google.com/maps?q=${q}&z=17&hl=en&output=embed`;
   return `<div class="mapbox">${(c||v)?`<iframe src="${src}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing ${esc(v||'the venue')}" tabindex="-1" aria-hidden="true"></iframe>`:''}
     <svg class="mapfb" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(160,200,255,.16)" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 160 C80 130 140 170 220 120 S340 60 420 80"/><path d="M60 -10 C90 60 70 140 120 230"/><path d="M260 -10 C250 70 300 140 280 230"/></g><g stroke="rgba(160,200,255,.08)" stroke-width="4" fill="none"><path d="M-10 60 H420M-10 200 H420M180 -10 V230M340 -10 V230"/></g></svg>
     <div class="mapshade"></div>
