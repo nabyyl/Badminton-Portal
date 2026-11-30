@@ -506,6 +506,39 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 .maplabel b{font-size:15.5px!important}.maplabel small{font-size:12px!important}.mapgo{padding:7px 11px!important;font-size:12.5px!important}
 .poster{display:grid!important;justify-content:center;justify-items:start;letter-spacing:0!important;padding-left:0!important;line-height:.95!important}
 .poster span{display:inline-block;white-space:nowrap}
+/* liquid glass lens */
+.tabbar{position:fixed;touch-action:none;user-select:none;-webkit-user-select:none}
+.tabbar .lens{position:absolute;top:6px;bottom:6px;left:0;width:0;opacity:0;border-radius:999px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(8px) saturate(190%) brightness(1.15);backdrop-filter:blur(8px) saturate(190%) brightness(1.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.14),0 6px 18px -6px rgba(0,0,0,.45);
+  transition:translate .48s cubic-bezier(.3,1.35,.45,1),width .35s ease,scale .25s ease,opacity .2s}
+.tabbar .lens.noanim{transition:scale .2s ease,opacity .2s}
+.tabbar .lens.drag{scale:1.1 1.16;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.22),0 10px 26px -6px rgba(0,0,0,.5),0 0 22px rgba(140,190,255,.35)}
+.tabbar button{position:relative;z-index:1;background:none!important;box-shadow:none!important;transition:color .2s,transform .2s}
+.tabbar button[aria-current],.tabbar button.hov{color:var(--ink)}
+.tabbar button:focus,.tabbar button:focus-visible{outline:none!important}
+.tabbar button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.tabbar .lens{transition:none}}
+/* iOS-style lens: frosted pill at rest, clear magnifying bubble while sliding; content under it is magnified + tinted */
+.tabbar .lens{overflow:hidden;isolation:isolate}
+.tabbar .lens .lensrow{position:absolute;left:0;top:0;pointer-events:none;transition:translate .48s cubic-bezier(.3,1.35,.45,1)}
+.tabbar .lens.noanim .lensrow{transition:none}
+.tabbar .lens .lr{position:absolute;top:6px;bottom:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--shuttle);font-weight:700;font-size:12px;line-height:1.2;text-align:center}
+[data-device=phone] .tabbar .lens .lr{font-size:11px}
+.tabbar .lens .lr svg{width:22px;height:22px;display:block;flex:none}
+.tabbar .lens.drag{scale:1.3!important;background:rgba(255,255,255,.04)!important;
+  -webkit-backdrop-filter:blur(.6px) saturate(160%) brightness(1.1)!important;backdrop-filter:blur(.6px) saturate(160%) brightness(1.1)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(255,255,255,.55),
+    inset 0 0 14px rgba(255,255,255,.22),0 0 0 .5px rgba(0,0,0,.35),0 12px 30px -8px rgba(0,0,0,.6)!important}
+.tabbar .lens.drag .lr{color:#fff}
+.tabbar button.hov,.tabbar button.hov svg{transform:none!important}
+/* lens sits above the buttons; you see the tabs through it (magnified copy) */
+.tabbar .lens{z-index:2!important;background:linear-gradient(180deg,rgba(78,118,214,.96),rgba(38,72,160,.97))!important}
+.tabbar .lens.drag{background:radial-gradient(130% 100% at 50% 0%,rgba(40,80,170,.96),rgba(14,38,100,.97))!important}
+.tabbar .lens .lr{color:#fff}
+.tabbar .lens.drag .lr{color:#fff}
+.tabbar .lens:not(.drag) .lr{color:#fff}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -554,6 +587,7 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 <div class="toast glass pill" id="toast" role="status"></div>
 
 <nav class="tabbar glass pill" id="tabs" style="display:none">
+  <span class="lens" aria-hidden="true"></span>
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Home</button>
   <button data-v="draws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg>Draws</button>
   <button data-v="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Schedule</button>
@@ -649,7 +683,7 @@ function enter(user){
   if(!sb){try{localStorage.setItem('pcb-user',JSON.stringify(user))}catch(_){}}
   $('signin').style.display='none';$('app').style.display='flex';$('tabs').style.display='flex';
   const dn=me.name||me.display;$('meName').textContent=dn?dn.split(' ')[0]:email.split('@')[0];$('meAv').textContent=dn?initials(dn):email[0].toUpperCase();$('meMail').textContent=email;
-  $('scoresTab').hidden=!me.admin;go('home');return true;
+  $('scoresTab').hidden=!me.admin;go('home');requestAnimationFrame(()=>placeLens(null,true));return true;
 }
 function leave(){leaving=true;setTimeout(()=>leaving=false,1500);me=null;try{localStorage.removeItem('pcb-user')}catch(_){}$('app').style.display='none';$('tabs').style.display='none';$('signin').style.display='grid';$('menu').classList.remove('on');if(sb)sb.auth.signOut()}
 $('out').onclick=leave;
@@ -737,12 +771,46 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('
 let drawEv=null,onlyMine=false;
 function go(v){if(!['home','draws','sched','info'].concat(me&&me.admin?['admin']:[]).includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));requestAnimationFrame(()=>placeLens());
   if(location.hash.slice(1)!==v||location.search)history.replaceState(null,'',location.pathname+'#'+v);
   const prev=curView;if(prev)SCR[prev]=scrollY;curView=v;
   applyTimes();notice();({home,draws,sched,info,admin})[v]();scrollTo(0,prev===v?scrollY:(SCR[v]||0))}
 const SCR={};let curView=null;
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){buzz();go(b.dataset.v)}};
+/* liquid-glass tab bar: the lens glides between tabs; press and slide to choose */
+const TB=$('tabs'),LENS=TB.querySelector('.lens');
+const tabBtns=()=>[...TB.querySelectorAll('button')].filter(b=>!b.hidden&&b.offsetWidth);
+function lensRow(){let r=LENS.querySelector('.lensrow');const sig=tabBtns().map(b=>b.dataset.v).join();
+  if(!r||r.dataset.sig!==sig){if(r)r.remove();r=document.createElement('div');r.className='lensrow';r.dataset.sig=sig;r.setAttribute('aria-hidden','true');
+    tabBtns().forEach(b=>{const c=document.createElement('span');c.className='lr';c.innerHTML=b.innerHTML;c.style.width=b.offsetWidth+'px';c.style.left=b.offsetLeft+'px';r.appendChild(c)});LENS.appendChild(r)}
+  r.style.width=TB.clientWidth+'px';r.style.height=TB.clientHeight+'px';return r}
+function syncRow(lx){const r=lensRow();r.style.translate=(-lx)+'px -6px'}
+function placeLens(btn,instant){btn=btn||TB.querySelector('button[aria-current]');if(!btn||!LENS)return;syncRow(btn.offsetLeft);
+  if(instant)LENS.classList.add('noanim');LENS.style.width=btn.offsetWidth+'px';LENS.style.translate=btn.offsetLeft+'px 0';LENS.style.opacity=1;
+  if(instant)requestAnimationFrame(()=>LENS.classList.remove('noanim'))}
+let drag=null;
+const nearest=x=>{let best=null,d=1e9;for(const b of tabBtns()){const c=b.offsetLeft+b.offsetWidth/2,dd=Math.abs(c-x);if(dd<d){d=dd;best=b}}return best};
+TB.addEventListener('pointerdown',e=>{if(e.button>0)return;const r=TB.getBoundingClientRect();
+  drag={id:e.pointerId,x0:e.clientX,moved:false,left:r.left,over:null,btn:e.target.closest('button')};TB.setPointerCapture(e.pointerId)});
+TB.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0;
+  if(!drag.moved&&Math.abs(dx)<6)return;
+  if(!drag.moved){drag.moved=true;LENS.classList.add('drag','noanim')}
+  const cur=TB.querySelector('button[aria-current]')||tabBtns()[0],w=cur.offsetWidth,x=e.clientX-drag.left;
+  const min=tabBtns()[0].offsetLeft,max=tabBtns().slice(-1)[0].offsetLeft+tabBtns().slice(-1)[0].offsetWidth-w;
+  const lx=Math.max(min-6,Math.min(max+6,x-w/2));LENS.style.translate=lx+'px 0';syncRow(lx);
+  const bs=tabBtns(),cs=bs.map(b=>b.offsetLeft+b.offsetWidth/2),lc=lx+w/2;let k=0;while(k<cs.length-1&&lc>cs[k+1])k++;
+  const a=cs[k],b2=cs[Math.min(k+1,cs.length-1)],span=Math.max(1,b2-a),t=b2===a?0:Math.min(1,Math.max(0,(lc-a)/span));
+  const rb=Math.sin(Math.PI*t);/* 0 on a tab, 1 halfway between two */
+  LENS.style.setProperty('--rb',(0.25+0.75*rb).toFixed(3));
+  const n=nearest(x);if(n!==drag.over){if(drag.over)drag.over.classList.remove('hov');n.classList.add('hov');if(drag.over)buzz();drag.over=n}});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+  TB.querySelectorAll('.hov').forEach(b=>b.classList.remove('hov'));LENS.classList.remove('drag','noanim');LENS.style.setProperty('--rb','0');
+  let target=d.moved?nearest(e.clientX-d.left):d.btn;
+  if(e.type==='pointercancel')target=null;
+  if(target){TB.dataset.ptr='1';buzz();if(target.getAttribute('aria-current')!==null){placeLens(target)}else go(target.dataset.v)}else placeLens()}
+TB.addEventListener('pointerup',endDrag);TB.addEventListener('pointercancel',endDrag);
+/* keyboard (Enter/Space) still works */
+TB.addEventListener('click',e=>{if(TB.dataset.ptr){delete TB.dataset.ptr;return}const b=e.target.closest('button');if(b){go(b.dataset.v)}});
+addEventListener('resize',()=>placeLens(null,true));
 addEventListener('hashchange',()=>me&&go(location.hash.slice(1)));
 $('clock').onchange=e=>{clock=e.target.value;RESULTS=Object.assign({},PREVIEW_RESULTS[clock]||{});SCORES={};NOTES={};for(const k in RESULTS)SCORES[k]=RESULTS[k]==='a'?(k%2?[2,0]:[2,1]):(k%2?[1,2]:[0,2]);if(me)go(location.hash.slice(1)||'home')};
 
