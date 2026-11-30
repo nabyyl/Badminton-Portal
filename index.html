@@ -504,6 +504,8 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 .mapgo{flex:none;padding:8px 12px;border-radius:999px;background:var(--shuttle);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
 @media(min-width:900px){.mapbox{height:260px}}
 .maplabel b{font-size:15.5px!important}.maplabel small{font-size:12px!important}.mapgo{padding:7px 11px!important;font-size:12.5px!important}
+.poster{display:grid!important;justify-content:center;justify-items:start;letter-spacing:0!important;padding-left:0!important;line-height:.95!important}
+.poster span{display:inline-block;white-space:nowrap}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -516,10 +518,10 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
     <img class="badge" src="logo-white.png" alt="Pension Club">
     <h1 class="poster"><span>BAD</span><span class="o">MIN</span><span>TON</span></h1>
     <div class="trn">TOURNAMENT</div><div class="whenbox">11–12 DECEMBER</div>
-    <p style="margin-top:18px">Player portal · your matches, times and the draws</p>
+    <p style="margin-top:18px">Your matches, live draws and results<br>All in one place</p>
     <button class="sso pill" id="ssoBtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>
     <div class="err" id="err" role="alert"></div>
-    <div class="fine">Single sign-on · only <b>@pension.gov.mv</b> accounts can enter</div>
+    <div class="fine">Single Sign-On · Exclusively for Pension Club members</div>
   </div>
   <footer class="foot"><img src="logo-white.png" alt="Pension Club"><span>© Pension Club 2026</span></footer>
 </section>
@@ -1111,6 +1113,17 @@ function a2hs(){const st=matchMedia('(display-mode: standalone)').matches||navig
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   return `<div class="glass card a2hs span" id="a2hs"><b>Add to your home screen</b><span>${ios?'In Safari tap <i>Share</i> → <i>Add to Home Screen</i>':'In Chrome tap <i>⋮</i> → <i>Add to Home screen</i>'} to open the portal like an app.</span><button type="button" id="a2hsX" aria-label="Dismiss">✕</button></div>`}
 document.addEventListener('click',e=>{if(e.target.id==='a2hsX'){try{localStorage.setItem('pcb-a2hs','1')}catch(_){}e.target.parentNode.remove()}});
+/* BAD / MIN / TON: spread each line so all three are exactly the same width (a neat block) */
+function fitPoster(){const el=document.querySelector('.poster');if(!el)return;const sp=[...el.children];
+  const cs=getComputedStyle(sp[0]),cv=fitPoster.c||(fitPoster.c=document.createElement('canvas')),ctx=cv.getContext('2d');
+  ctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  /* ink box of each line: left edge of first letter to right edge of last letter */
+  const ink=sp.map(x=>{const t=x.textContent,m=ctx.measureText(t);return {l:-m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,n:t.length}});
+  const W=Math.max(...ink.map(k=>k.r-k.l));
+  sp.forEach((x,i)=>{const k=ink[i],ls=k.n>1?(W-(k.r-k.l))/(k.n-1):0;
+    x.style.letterSpacing=ls+'px';x.style.marginRight=(-ls)+'px';x.style.marginLeft=(-k.l)+'px'});
+  el.style.paddingLeft='0';el.style.width=W+'px';el.style.marginInline='auto'}
+fitPoster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPoster);addEventListener('load',fitPoster);addEventListener('resize',()=>setTimeout(fitPoster,60));
 setInterval(()=>{if(me&&$('v-home').classList.contains('on')&&!typing()){const y=scrollY;home();scrollTo(0,y)}},60000);
 }
 </script>
