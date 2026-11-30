@@ -434,7 +434,7 @@ const buzz=()=>{if(document.documentElement.dataset.device==='phone'&&navigator.
 /* ---------- CONFIG (fill in to go live; empty = preview mode) ---------- */
 /* Fill supabaseUrl + supabaseAnonKey (Supabase → Project Settings → API) to go live.
    Left empty, the page runs in preview mode with simulated sign-in and the test clock. */
-const CONFIG={supabaseUrl:"",supabaseAnonKey:"",provider:"google",domain:"pension.gov.mv"};
+const CONFIG={supabaseUrl:"https://renvkqikfdsdxmolanas.supabase.co",supabaseAnonKey:"sb_publishable_6R-fHb8H3IbCHv6J5Ldl1w_3ezS7XCe",provider:"google",domain:"pension.gov.mv"};
 
 /* ---------- Draw data (will move to Supabase tables) ---------- */
 const D={"events":{"MS":{"rounds":[{"r":"R16","m":[{"a":{"n":"Mohamed Ahzam","s":1},"b":{"n":"Bye","bye":1},"bye":1},{"a":{"n":"Yoosuf Sadhaan","s":8},"b":{"n":"Ahmed Salam","s":null},"no":2},{"a":{"n":"Hassan Hamoodh","s":4},"b":{"n":"Bye","bye":1},"bye":1},{"a":{"n":"Ibrahim Eelaf Naseer","s":5},"b":{"n":"Sham'aan Shakir","s":null},"no":11},{"a":{"n":"Gaaidh Hussain","s":2},"b":{"n":"Bye","bye":1},"bye":1},{"a":{"n":"Faig Najmy","s":7},"b":{"n":"Ibrahim Mufeed","s":null},"no":15},{"a":{"n":"Ahmed Mufeed","s":3},"b":{"n":"Bye","bye":1},"bye":1},{"a":{"n":"Ahmed Shameen","s":6},"b":{"n":"Ismail Wikram Nafees","s":null},"no":3}]},{"r":"QF","m":[{"no":27},{"no":14},{"no":24},{"no":21}]},{"r":"SF","m":[{"no":30},{"no":31}]},{"r":"F","m":[{"no":33}]}],"entries":12},
@@ -511,10 +511,10 @@ $('out').onclick=leave;
 $('meBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
 
-const preview=!CONFIG.supabaseUrl;
+const preview=!(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey);
 if(preview){try{const d=JSON.parse(localStorage.getItem('pcb-preview')||'null');if(d)({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS}=d)}catch(_){}}
 if(!preview){$('demo').style.display='none';
-  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
   s.onload=async()=>{sb=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);
     const {data}=await sb.auth.getSession();if(data.session)await live(data.session.user);
     sb.auth.onAuthStateChange((_e,ses)=>{if(ses&&!me)live(ses.user)})};
