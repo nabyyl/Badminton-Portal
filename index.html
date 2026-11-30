@@ -437,12 +437,30 @@ body.kb #app{padding-bottom:24px}
 .top h1{text-wrap:balance;line-height:1.2}
 [data-device=phone] .top h1{font-size:14.5px!important}
 [data-device=phone] #meName{display:none}[data-device=phone] .me{padding:4px}
+#boot{position:fixed;inset:0;display:grid;place-items:center;z-index:70}#boot[hidden]{display:none}
+.bootc{padding:28px 32px;text-align:center;display:grid;justify-items:center;gap:14px}.bootlogo{width:110px}.bootc p{margin:0;color:var(--mute);font-size:15px}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--shuttle);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttle)!important;box-shadow:0 0 0 3px rgba(255,106,19,.2)}
+.bootc{padding:0;background:none;border:0;box-shadow:none;gap:22px}
+.bootlogo{width:72px!important;filter:drop-shadow(0 0 18px rgba(255,130,30,.55))}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.35;animation:dt 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dt{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-7px);background:var(--shuttle)}}
+@media(prefers-reduced-motion:no-preference){.bootlogo{animation:bl 1.6s ease-in-out infinite}@keyframes bl{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}}
+.bootmark{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.bootmark .hex{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(80,150,255,.55))}
+.bootmark .h1{stroke-dasharray:110 190;stroke-linecap:round}
+.bootmark .bootlogo{width:58px!important;position:relative}
+@media(prefers-reduced-motion:no-preference){
+  .bootmark .h1{animation:hexrun 1.4s linear infinite}
+  @keyframes hexrun{to{stroke-dashoffset:-300}}}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
 
 <div class="demo glass pill" id="demo">Preview<span class="devtag" id="devtag"></span> · clock <select id="clock" aria-label="Simulated time"><option value="">Now</option><option value="2026-12-11T16:20">Fri 4:20pm</option><option value="2026-12-11T20:40">Fri 8:40pm</option><option value="2026-12-12T09:05">Sat 9:05am</option><option value="2026-12-12T13:40">Sat 1:40pm</option><option value="2026-12-12T17:00">Sat 5:00pm · all done</option></select><button id="pvReset" class="pvr" title="Clear all preview data">Reset</button></div>
 
+<div id="boot" hidden><div class="bootc" role="status" aria-label="Loading"><div class="bootmark"><svg class="hex" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb8ff"/><stop offset=".5" stop-color="#3d6bff"/><stop offset="1" stop-color="#ff6a13"/></linearGradient></defs><polygon class="h1" points="114,60 87,13.2 33,13.2 6,60 33,106.8 87,106.8" fill="none" stroke="url(#hg)" stroke-width="3.5" stroke-linejoin="round" pathLength="300"/></svg><img src="logo-icon.png" alt="" class="bootlogo"></div></div></div>
 <section id="signin">
   <div class="glass sicard">
     <img class="badge" src="logo-white.png" alt="Pension Club">
@@ -579,21 +597,38 @@ function enter(user){
   const dn=me.name||me.display;$('meName').textContent=dn?dn.split(' ')[0]:email.split('@')[0];$('meAv').textContent=dn?initials(dn):email[0].toUpperCase();$('meMail').textContent=email;
   $('scoresTab').hidden=!me.admin;go('home');return true;
 }
-function leave(){me=null;try{localStorage.removeItem('pcb-user')}catch(_){}$('app').style.display='none';$('tabs').style.display='none';$('signin').style.display='grid';$('menu').classList.remove('on');if(sb)sb.auth.signOut()}
+function leave(){leaving=true;setTimeout(()=>leaving=false,1500);me=null;try{localStorage.removeItem('pcb-user')}catch(_){}$('app').style.display='none';$('tabs').style.display='none';$('signin').style.display='grid';$('menu').classList.remove('on');if(sb)sb.auth.signOut()}
 $('out').onclick=leave;
 $('meBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
 
 const preview=!(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey);
 if(preview){try{const d=JSON.parse(localStorage.getItem('pcb-preview')||'null');if(d)({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS}=d)}catch(_){}}
-if(!preview){$('demo').style.display='none';
+const boot=on=>{$('boot').hidden=!on;if(on)$('signin').style.display='none'};
+const showSignin=()=>{boot(false);if(!me)$('signin').style.display='grid'};
+if(!preview){$('demo').style.display='none';boot(true);
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
-  s.onload=async()=>{sb=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);
-    const {data}=await sb.auth.getSession();if(data.session)await live(data.session.user);
-    sb.auth.onAuthStateChange((_e,ses)=>{if(ses&&!me)live(ses.user)})};
+  s.onerror=()=>{showSignin();$('err').textContent='Could not reach the server. Check your connection and refresh.'};
+  s.onload=async()=>{
+    /* sessions are kept on this device and refreshed automatically, so people stay signed in */
+    sb=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+    sb.auth.onAuthStateChange((ev,ses)=>{
+      if(ses&&!me&&!starting)live(ses.user);
+      if(ev==='SIGNED_OUT'&&me&&!leaving){me=null;$('app').style.display='none';$('tabs').style.display='none';showSignin()}});
+    try{const {data}=await sb.auth.getSession();if(data.session)await live(data.session.user);else showSignin()}
+    catch(_){showSignin()}
+    setTimeout(()=>{if(!me&&!starting)showSignin()},8000)};
   document.head.appendChild(s);
 }
+/* coming back to the tab after a while: refresh the session instead of showing the sign-in page */
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!sb)return;
+  try{sb.auth.startAutoRefresh();const {data}=await sb.auth.getSession();if(data.session&&!me&&!starting)live(data.session.user)}catch(_){}});
+let starting=false,liveOn=false,leaving=false;
 async function live(u){
+  if(starting||me)return;starting=true;
+  try{await liveInner(u)}finally{starting=false;boot(false)}
+}
+async function liveInner(u){
   const em=(u.email||'').toLowerCase();
   if(!em.endsWith('@'+CONFIG.domain)){enter({email:em});return}
   const R5=await Promise.all([sb.from('players').select('name').eq('email',em).maybeSingle(),sb.from('results').select('*'),sb.from('admins').select('email').eq('email',em).maybeSingle(),sb.from('settings').select('*'),sb.from('overrides').select('*')]);
@@ -603,14 +638,15 @@ async function live(u){
   if(ad)await loadPeople();
   const md=u.user_metadata||{};enter({email:em,name:pl?pl.name:null,display:md.full_name||md.name||null,admin:!!ad});
   /* live updates: every phone refreshes the moment an organiser changes anything */
+  if(liveOn)return;liveOn=true;
   sb.channel('live')
     .on('postgres_changes',{event:'*',schema:'public',table:'results'},p=>{const r=p.new,o=p.old;
       if(p.eventType==='DELETE'){delete RESULTS[o.match_no];delete SCORES[o.match_no];delete NOTES[o.match_no]}
-      else{RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];else delete SCORES[r.match_no];if(r.note)NOTES[r.match_no]=r.note;else delete NOTES[r.match_no]}refresh()})
-    .on('postgres_changes',{event:'*',schema:'public',table:'settings'},async()=>{const {data}=await sb.from('settings').select('*');loadSet(data);refresh()})
-    .on('postgres_changes',{event:'*',schema:'public',table:'overrides'},async()=>{const {data}=await sb.from('overrides').select('*');loadOvr(data);refresh()})
+      else{RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];else delete SCORES[r.match_no];if(r.note)NOTES[r.match_no]=r.note;else delete NOTES[r.match_no]}softRefresh()})
+    .on('postgres_changes',{event:'*',schema:'public',table:'settings'},async()=>{const {data}=await sb.from('settings').select('*');loadSet(data);softRefresh()})
+    .on('postgres_changes',{event:'*',schema:'public',table:'overrides'},async()=>{const {data}=await sb.from('overrides').select('*');loadOvr(data);softRefresh()})
     .subscribe();
-  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me){const [{data:a},{data:b},{data:c}]=await Promise.all([sb.from('results').select('*'),sb.from('settings').select('*'),sb.from('overrides').select('*')]);if(a)loadRes(a);if(b)loadSet(b);if(c)loadOvr(c);refresh()}});
+  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me){const [{data:a},{data:b},{data:c}]=await Promise.all([sb.from('results').select('*'),sb.from('settings').select('*'),sb.from('overrides').select('*')]);if(a)loadRes(a);if(b)loadSet(b);if(c)loadOvr(c);softRefresh()}});
 }
 function loadRes(rs){RESULTS={};SCORES={};NOTES={};(rs||[]).forEach(r=>{RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];if(r.note)NOTES[r.match_no]=r.note})}
 function loadSet(rows){SETTINGS={announce:'',delay:0};(rows||[]).forEach(r=>{if(r.key==='announce')SETTINGS.announce=r.value||'';if(r.key==='delay')SETTINGS.delay=parseInt(r.value,10)||0})}
@@ -622,6 +658,11 @@ function persist(){if(!preview)return;try{localStorage.setItem('pcb-preview',JSO
 function hi(n){const h=+new Date(now()).toLocaleString('en-GB',{hour:'numeric',hour12:false,timeZone:'Indian/Maldives'});
   const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   return `<h2 class="hi"><span class="hi-g">${g}${n?',':''}</span>${n?`<span class="hi-n">${esc(n)}</span>`:''}</h2>`}
+/* a live update arriving while someone is typing waits until they leave the field */
+let pendingRefresh=false;
+const typing=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches('input,textarea,select')&&a.closest('#app'))};
+function softRefresh(){if(typing()){pendingRefresh=true;persist();applyTimes();notice();return}refresh()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRefresh&&!typing()){pendingRefresh=false;refresh()}},200));
 function refresh(){persist();if(!me)return;applyTimes();notice();const v=location.hash.slice(1)||'home',V={home,draws,sched,admin};if(V[v]){const y=scrollY;V[v]();scrollTo(0,y)}}
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
 $('orgBtn').onclick=()=>{$('sheet').classList.remove('on');enter({email:'organiser@'+CONFIG.domain,name:null,display:'Organiser',admin:true})};
@@ -643,8 +684,10 @@ let drawEv=null,onlyMine=false;
 function go(v){if(!['home','draws','sched'].concat(me&&me.admin?['admin']:[]).includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
-  if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);
-  applyTimes();notice();({home,draws,sched,admin})[v]();scrollTo(0,0)}
+  if(location.hash.slice(1)!==v||location.search)history.replaceState(null,'',location.pathname+'#'+v);
+  const prev=curView;if(prev)SCR[prev]=scrollY;curView=v;
+  applyTimes();notice();({home,draws,sched,admin})[v]();scrollTo(0,prev===v?scrollY:(SCR[v]||0))}
+const SCR={};let curView=null;
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){buzz();go(b.dataset.v)}};
 addEventListener('hashchange',()=>me&&go(location.hash.slice(1)));
 $('clock').onchange=e=>{clock=e.target.value;RESULTS=Object.assign({},PREVIEW_RESULTS[clock]||{});SCORES={};NOTES={};for(const k in RESULTS)SCORES[k]=RESULTS[k]==='a'?(k%2?[2,0]:[2,1]):(k%2?[1,2]:[0,2]);if(me)go(location.hash.slice(1)||'home')};
@@ -782,6 +825,7 @@ function admin(){
   <p class="shint">${played} of ${D.sched.length} matches played${SETTINGS.delay?` · running <b>${SETTINGS.delay} min late</b>`:''}${SETTINGS.announce?' · notice is live':''}. Every change here reaches all players straight away.</p>
   <div class="seg glass pill" role="tablist" aria-label="Admin sections">${S.map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===adminTab}">${l}</button>`).join('')}</div>
   <div id="asec">${({scores:aScores,times:aTimes,notice:aNotice,people:aPeople,data:aData})[adminTab]()}</div>`;
+  restoreDrafts();
 }
 
 /* --- scores --- */
@@ -840,6 +884,7 @@ function aNotice(){
 function aPeople(){
   const linked=PEOPLE.filter(p=>p.email).length;
   return `<div class="glass card ac"><h3>Players <span class="cnt">${linked}/${PEOPLE.length} linked</span></h3><p class="ah">Link each player to their @${CONFIG.domain} email so they see their own matches. Names must stay as they appear in the draw.</p>
+  <div class="arow" style="margin:-4px 0 12px"><button type="button" class="primary" data-act="saveall" hidden>Save all changes</button><span class="ah" style="margin:0">Unsaved emails are outlined in orange and kept until you save.</span></div>
   <div class="plist">${PEOPLE.map(p=>`<form class="prow" data-act="player" data-name="${esc(p.name)}"><span class="pn">${esc(p.name)}${p.email?'<i class="ok">✓</i>':''}</span><input name="em" type="email" placeholder="name@${CONFIG.domain}" value="${esc(p.email)}" aria-label="Email for ${esc(p.name)}"><button class="primary">Save</button></form>`).join('')}</div></div>
   <div class="glass card ac"><h3>Organisers</h3><p class="ah">Organisers can see this Admin page and change scores, times and notices.</p>
   <div class="olist">${ADMINS.map(e=>`<div class="orow"><span>${esc(e)}${e===me.email?' <i>you</i>':''}</span>${e===me.email?'':`<button type="button" class="ghost" data-act="rmadmin" data-em="${esc(e)}">Remove</button>`}</div>`).join('')}</div>
@@ -872,6 +917,15 @@ function aData(){
 
 /* --- actions --- */
 const A=$('v-admin');
+/* unsaved typing is kept as a draft (survives tab switches, live updates and reloads) until saved */
+let DRAFT={};try{DRAFT=JSON.parse(sessionStorage.getItem('pcb-drafts')||'{}')}catch(_){}
+const saveDrafts=()=>{try{sessionStorage.setItem('pcb-drafts',JSON.stringify(DRAFT))}catch(_){}};
+const dkey=el=>{const f=el.form;if(!f||!f.dataset.act||!el.name)return null;return f.dataset.act+'|'+(f.dataset.no||f.dataset.name||'')+'|'+el.name};
+function clearDraft(f){const pre=f.dataset.act+'|'+(f.dataset.no||f.dataset.name||'')+'|';Object.keys(DRAFT).forEach(k=>{if(k.startsWith(pre))delete DRAFT[k]});saveDrafts();f.classList.remove('dirty')}
+function restoreDrafts(){A.querySelectorAll('form[data-act] input,form[data-act] select,form[data-act] textarea').forEach(el=>{const k=dkey(el);if(k&&k in DRAFT){el.value=DRAFT[k];el.form.classList.add('dirty')}});
+  const sa=A.querySelector('[data-act=saveall]');if(sa){const n=A.querySelectorAll('form.prow.dirty').length;sa.hidden=!n;sa.textContent=`Save all changes (${n})`}}
+A.addEventListener('input',e=>{const k=dkey(e.target);if(!k)return;DRAFT[k]=e.target.value;saveDrafts();e.target.form.classList.add('dirty');
+  const sa=A.querySelector('[data-act=saveall]');if(sa){const n=A.querySelectorAll('form.prow.dirty').length;sa.hidden=!n;sa.textContent=`Save all changes (${n})`}});
 A.addEventListener('input',e=>{const i=e.target;if(i.name==='a'&&i.closest('form.sc')&&/^\d$/.test(i.value)){const b=i.form.b;b.focus();b.select()}
   if(i.name==='b'&&i.closest('form.sc')&&/^\d$/.test(i.value)&&i.form.a.value!=='')i.form.querySelector('.save').focus({preventScroll:true})});
 A.addEventListener('click',async e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const t=$(j.dataset.jump);if(t)t.scrollIntoView({block:'start',behavior:'smooth'});return}
@@ -894,9 +948,18 @@ A.addEventListener('click',async e=>{const j=e.target.closest('[data-jump]');if(
   if(act==='nclear'){ok=await dbw(c=>c.from('settings').upsert({key:'announce',value:''}));if(ok){SETTINGS.announce='';toast('Notice cleared')}}
   if(act==='rmadmin'){const em=b.dataset.em;ok=await dbw(c=>c.from('admins').delete().eq('email',em));if(ok){ADMINS=ADMINS.filter(x=>x!==em);toast(`${em} removed`)}}
   if(act==='dl'){try{downloadCSV();toast('Downloaded. Check your Downloads folder')}catch(_){toast('Download blocked here. Use Copy instead')}b.disabled=false;return}
+  if(act==='saveall'){const fs=[...A.querySelectorAll('form.prow.dirty')];let done=0,bad=0;
+    for(const f of fs){const r=await savePlayer(f.dataset.name,f.em.value);if(r){clearDraft(f);done++}else bad++}
+    toast(bad?`${done} saved, ${bad} need fixing (still outlined)`:`${done} player email${done===1?'':'s'} saved`);b.disabled=false;buzz();keepY(refresh);return}
   if(act==='copy'){const t=$('csv');try{await navigator.clipboard.writeText(t.value);toast('Copied. Paste into Excel or Sheets')}catch(_){t.focus();t.select();toast('Selected. Press Ctrl/Cmd+C to copy')}b.disabled=false;return}
   buzz();keepY(refresh);if(act==='wo'&&ok)toNext();
 });
+async function savePlayer(name,raw,btn){const em=raw.trim().toLowerCase();
+  if(em&&!em.endsWith('@'+CONFIG.domain)){toast(`${name}: use an @${CONFIG.domain} email`);return false}
+  if(em&&PEOPLE.some(p=>p.email===em&&p.name!==name)){toast(`${name}: that email is already linked to another player`);return false}
+  if(btn)btn.disabled=true;
+  const ok=await dbw(async c=>{const r=await c.from('players').delete().eq('name',name);if(r.error||!em)return r;return c.from('players').insert({email:em,name})});
+  if(ok)PEOPLE.find(p=>p.name===name).email=em;return ok?(em?1:2):false}
 A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!me.admin)return;e.preventDefault();
   const act=f.dataset.act,btn=f.querySelector('button:not([type=button])');let ok=true;const no=+f.dataset.no;
   if(act==='score'){const sa=parseInt(f.a.value,10),sb2=parseInt(f.b.value,10);
@@ -913,7 +976,8 @@ A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!
   if(act==='ovr'){const day=f.day.value,t=f.t.value;if(!/^\d\d:\d\d$/.test(t))return toast('Pick a start time');
     btn.disabled=true;ok=await dbw(c=>c.from('overrides').upsert({match_no:no,day,t,updated_by:me.email}));if(ok){OVR[no]={day,t};toast(`M${no} moved to ${day.slice(0,3)} ${fmt(t)}`)}}
   if(act==='notice'){const v=f.txt.value.trim();btn.disabled=true;ok=await dbw(c=>c.from('settings').upsert({key:'announce',value:v}));if(ok){SETTINGS.announce=v;toast(v?'Notice published':'Notice cleared')}}
-  if(act==='player'){const name=f.dataset.name,em=f.em.value.trim().toLowerCase();
+  if(act==='player'){const r=await savePlayer(f.dataset.name,f.em.value,btn);ok=r;if(r){clearDraft(f);toast(r===2?`${f.dataset.name} unlinked`:`${f.dataset.name} linked`)}if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);return}
+  if(act==='player_old'){const name=f.dataset.name,em=f.em.value.trim().toLowerCase();
     if(em&&!em.endsWith('@'+CONFIG.domain))return toast(`Use an @${CONFIG.domain} email`);
     if(em&&PEOPLE.some(p=>p.email===em&&p.name!==name))return toast('That email is already linked to another player');
     btn.disabled=true;ok=await dbw(async c=>{const r=await c.from('players').delete().eq('name',name);if(r.error||!em)return r;return c.from('players').insert({email:em,name})});
@@ -922,7 +986,7 @@ A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!
     btn.disabled=true;ok=await dbw(c=>c.from('admins').insert({email:em}));if(ok){ADMINS=[...ADMINS,em].sort();toast(`${em} is now an organiser`)}}
   if(act==='reset'){if(f.c.value.trim()!=='RESET')return toast('Type RESET to confirm');
     btn.disabled=true;ok=await dbw(c=>c.from('results').delete().gte('match_no',0));if(ok){RESULTS={};SCORES={};NOTES={};toast('All scores cleared')}}
-  if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);if(act==='score'&&ok)toNext();
+  if(ok)clearDraft(f);if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);if(act==='score'&&ok)toNext();
 });
 if(preview){$('pvReset').onclick=()=>{try{localStorage.removeItem('pcb-preview')}catch(_){}RESULTS={};SCORES={};NOTES={};SETTINGS={announce:'',delay:0};OVR={};PEOPLE=PLAYERS.map(n=>({name:n,email:''}));ADMINS=['organiser@pension.gov.mv'];$('clock').value='';clock='';refresh();toast('Preview data cleared')};
   try{const u=JSON.parse(localStorage.getItem('pcb-user')||'null');if(u)enter(u)}catch(_){}}
@@ -934,7 +998,7 @@ function a2hs(){const st=matchMedia('(display-mode: standalone)').matches||navig
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   return `<div class="glass card a2hs span" id="a2hs"><b>Add to your home screen</b><span>${ios?'In Safari tap <i>Share</i> → <i>Add to Home Screen</i>':'In Chrome tap <i>⋮</i> → <i>Add to Home screen</i>'} to open the portal like an app.</span><button type="button" id="a2hsX" aria-label="Dismiss">✕</button></div>`}
 document.addEventListener('click',e=>{if(e.target.id==='a2hsX'){try{localStorage.setItem('pcb-a2hs','1')}catch(_){}e.target.parentNode.remove()}});
-setInterval(()=>{if(me&&$('v-home').classList.contains('on'))home()},60000);
+setInterval(()=>{if(me&&$('v-home').classList.contains('on')&&!typing()){const y=scrollY;home();scrollTo(0,y)}},60000);
 }
 </script>
 </body></html>
