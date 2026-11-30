@@ -454,6 +454,38 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 @media(prefers-reduced-motion:no-preference){
   .bootmark .h1{animation:hexrun 1.4s linear infinite}
   @keyframes hexrun{to{stroke-dashoffset:-300}}}
+.igrid{display:grid;gap:14px}@media(min-width:900px){.igrid{grid-template-columns:1fr 1fr}}
+.iday{display:grid;gap:1px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}.iday:last-child{border:0}
+.iday b{font:600 16px Poppins,Inter,sans-serif}.iday span{font-size:15px}.iday small{font-size:13px;color:var(--mute)}
+.ibig{font:600 19px/1.3 Poppins,Inter,sans-serif}.itxt{font-size:15.5px}
+.ibtn{display:inline-flex;align-items:center;min-height:42px;margin-top:10px;padding:0 16px;border-radius:12px;background:var(--shuttle);color:#fff;font-weight:700;text-decoration:none}
+.tbc{color:var(--mute);font-style:italic}
+.ies{display:grid;gap:8px}.ie{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border-left:3px solid var(--c)}
+.ie b{font-size:13px;color:var(--mute);font-weight:600}
+.iul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}.iul li::marker{color:var(--shuttle)}
+.ic{list-style:none;padding:0}.ic li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.call{flex:none;padding:6px 14px;border-radius:999px;background:var(--shuttle);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.ifm{display:grid;gap:12px}.ifl{display:grid;gap:6px}.ifl span{font-size:13.5px;font-weight:600;color:var(--mute)}
+.loglist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.loglist li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.loglist .lt{grid-row:1/3;font-size:12.5px;color:var(--mute);white-space:nowrap;min-width:118px}
+.loglist .la{font-size:14.5px}.loglist .lb{font-size:12.5px;color:var(--mute)}
+@media(max-width:600px){.loglist li{grid-template-columns:1fr}.loglist .lt{grid-row:auto}}
+.sc .saved .by{display:block;font-weight:500;color:var(--mute);font-size:12px}
+[data-device=phone] .tabbar button{font-size:11px}
+.prz{border-color:rgba(255,190,90,.6)!important;box-shadow:0 0 30px -10px rgba(255,140,30,.6)!important}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:6px 4px}.ptab th:first-child{text-align:left}
+.ptab td{padding:10px 4px;border-top:1px solid rgba(255,255,255,.08);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptab td:first-child{text-align:left;white-space:normal}.ptab td small{display:block;font-size:12.5px;color:var(--mute)}
+.ptab td b{font-weight:700}.ptab td:nth-child(2) b{color:#ffc53d}
+.ptot{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(255,106,19,.3),rgba(255,176,32,.12));font-size:14px;display:grid}
+.ptot b{font:600 20px Poppins,Inter,sans-serif}.ptot small{color:var(--mute);font-size:12.5px}
+.ifm{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.ifl:has(textarea){grid-column:1/-1}.ifm .arow{grid-column:1/-1}
+.plist2{display:grid;gap:14px}
+.pg{padding:2px 0}.pgh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.pgh b{font:600 17px Poppins,Inter,sans-serif}.pgh small{font-size:12.5px;color:var(--mute)}
+.prow2{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:15px}
+.prow2+.prow2{margin-top:6px}.prow2 .amt{font-variant-numeric:tabular-nums}.prow2:first-of-type .amt b{color:#ffc53d}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -495,6 +527,7 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
   <section class="view" id="v-home"></section>
   <section class="view" id="v-draws"></section>
   <section class="view" id="v-sched"></section>
+  <section class="view" id="v-info"></section>
   <section class="view" id="v-admin"></section>
   <footer class="foot"><img src="logo-white.png" alt="Pension Club"><span>© Pension Club 2026</span></footer>
 </main>
@@ -504,6 +537,7 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Home</button>
   <button data-v="draws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg>Draws</button>
   <button data-v="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Schedule</button>
+  <button data-v="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
   <button data-v="admin" id="scoresTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6z"/></svg>Admin</button>
 </nav>
 
@@ -534,7 +568,7 @@ const D={"events":{"MS":{"rounds":[{"r":"R16","m":[{"a":{"n":"Mohamed Ahzam","s"
 "sched":[{"no":1,"day":"Fri 11 Dec","t":"16:00","ev":"WD","r":"QF","a":{"n":"Fathimath Falak / Aishath Lawha","s":null},"b":{"n":"Aminath Samha / Yumuna Ahmed","s":2}},{"no":2,"day":"Fri 11 Dec","t":"16:15","ev":"MS","r":"R16","a":{"n":"Yoosuf Sadhaan","s":8},"b":{"n":"Ahmed Salam","s":null}},{"no":3,"day":"Fri 11 Dec","t":"16:30","ev":"MS","r":"R16","a":{"n":"Ahmed Shameen","s":6},"b":{"n":"Ismail Wikram Nafees","s":null}},{"no":4,"day":"Fri 11 Dec","t":"16:45","ev":"WS","r":"R16","a":{"n":"Aishath Raya","s":6},"b":{"n":"Aishath Lawha","s":null}},{"no":5,"day":"Fri 11 Dec","t":"17:00","ev":"WS","r":"R16","a":{"n":"Aishath Alma","s":5},"b":{"n":"Yumuna Ahmed","s":null}},{"no":6,"day":"Fri 11 Dec","t":"17:15","ev":"WS","r":"R16","a":{"n":"Aishath Sham'a","s":7},"b":{"n":"Fathimath Falak","s":null}},{"no":7,"day":"Fri 11 Dec","t":"17:30","ev":"MD","r":"QF","a":{"n":"Mohamed Ahzam / Hanaan Ahmed","s":2},"b":{"n":"Ismail Wikram Nafees / Aishath Lawha","s":null}},{"no":8,"day":"Fri 11 Dec","t":"17:45","ev":"MD","r":"QF","a":{"n":"Ahmed Shameen / Aishath Alma","s":3},"b":{"n":"Ahmed Salam / Aishath Raya","s":6}},{"no":9,"day":"Fri 11 Dec","t":"20:00","ev":"WS","r":"R16","a":{"n":"Zaara Nafiz","s":4},"b":{"n":"Dheeba Nizar","s":null}},{"no":10,"day":"Fri 11 Dec","t":"20:15","ev":"WS","r":"R16","a":{"n":"Mariyam Shamha Ismail","s":null},"b":{"n":"Aishath Leen","s":null}},{"no":11,"day":"Fri 11 Dec","t":"20:30","ev":"MS","r":"R16","a":{"n":"Ibrahim Eelaf Naseer","s":5},"b":{"n":"Sham'aan Shakir","s":null}},{"no":12,"day":"Fri 11 Dec","t":"20:45","ev":"MD","r":"R16","a":{"n":"Ibrahim Mufeed / Dheeba Nizar","s":null},"b":{"n":"Faig Najmy / Zaara Nafiz","s":null}},{"no":13,"day":"Fri 11 Dec","t":"21:00","ev":"WS","r":"QF","a":{"n":"Nasra Mohamed","s":1},"b":{"n":"Winner M10","w":1}},{"no":14,"day":"Fri 11 Dec","t":"21:15","ev":"MS","r":"QF","a":{"n":"Hassan Hamoodh","s":4},"b":{"n":"Winner M11","w":1}},{"no":15,"day":"Fri 11 Dec","t":"21:30","ev":"MS","r":"R16","a":{"n":"Faig Najmy","s":7},"b":{"n":"Ibrahim Mufeed","s":null}},{"no":16,"day":"Fri 11 Dec","t":"21:45","ev":"WD","r":"QF","a":{"n":"Mariyam Shamha Ismail / Dheeba Nizar","s":4},"b":{"n":"Nasra Mohamed / Azhath Rushdy","s":5}},{"no":17,"day":"Sat 12 Dec","t":"09:00","ev":"MD","r":"QF","a":{"n":"Ahmed Mufeed / Aminath Samha","s":4},"b":{"n":"Sham'aan Shakir / Aishath Sham'a","s":5}},{"no":18,"day":"Sat 12 Dec","t":"09:15","ev":"WS","r":"QF","a":{"n":"Hanaan Ahmed","s":3},"b":{"n":"Winner M4","w":1}},{"no":19,"day":"Sat 12 Dec","t":"09:30","ev":"WS","r":"QF","a":{"n":"Winner M9","w":1},"b":{"n":"Winner M5","w":1}},{"no":20,"day":"Sat 12 Dec","t":"09:45","ev":"WS","r":"QF","a":{"n":"Aminath Samha","s":2},"b":{"n":"Winner M6","w":1}},{"no":21,"day":"Sat 12 Dec","t":"10:00","ev":"MS","r":"QF","a":{"n":"Ahmed Mufeed","s":3},"b":{"n":"Winner M3","w":1}},{"no":22,"day":"Sat 12 Dec","t":"10:15","ev":"WS","r":"SF","a":{"n":"Winner M13","w":1},"b":{"n":"Winner M19","w":1}},{"no":23,"day":"Sat 12 Dec","t":"10:30","ev":"WS","r":"SF","a":{"n":"Winner M20","w":1},"b":{"n":"Winner M18","w":1}},{"no":24,"day":"Sat 12 Dec","t":"10:45","ev":"MS","r":"QF","a":{"n":"Gaaidh Hussain","s":2},"b":{"n":"Winner M15","w":1}},{"no":25,"day":"Sat 12 Dec","t":"11:00","ev":"WD","r":"SF","a":{"n":"Zaara Nafiz / Aishath Alma","s":1},"b":{"n":"Winner M16","w":1}},{"no":26,"day":"Sat 12 Dec","t":"11:15","ev":"WD","r":"QF","a":{"n":"Hanaan Ahmed / Aishath Raya","s":3},"b":{"n":"Aishath Sham'a / Aishath Leen","s":6}},{"no":27,"day":"Sat 12 Dec","t":"11:30","ev":"MS","r":"QF","a":{"n":"Mohamed Ahzam","s":1},"b":{"n":"Winner M2","w":1}},{"no":28,"day":"Sat 12 Dec","t":"11:45","ev":"MD","r":"QF","a":{"n":"Gaaidh Hussain / Nasra Mohamed","s":1},"b":{"n":"Winner M12","w":1}},{"no":29,"day":"Sat 12 Dec","t":"13:00","ev":"WD","r":"SF","a":{"n":"Winner M26","w":1},"b":{"n":"Winner M1","w":1}},{"no":30,"day":"Sat 12 Dec","t":"13:15","ev":"MS","r":"SF","a":{"n":"Winner M27","w":1},"b":{"n":"Winner M14","w":1}},{"no":31,"day":"Sat 12 Dec","t":"13:30","ev":"MS","r":"SF","a":{"n":"Winner M24","w":1},"b":{"n":"Winner M21","w":1}},{"no":32,"day":"Sat 12 Dec","t":"13:45","ev":"WS","r":"F","a":{"n":"Winner M22","w":1},"b":{"n":"Winner M23","w":1}},{"no":33,"day":"Sat 12 Dec","t":"14:15","ev":"MS","r":"F","a":{"n":"Winner M30","w":1},"b":{"n":"Winner M31","w":1}},{"no":34,"day":"Sat 12 Dec","t":"14:30","ev":"WD","r":"F","a":{"n":"Winner M25","w":1},"b":{"n":"Winner M29","w":1}},{"no":35,"day":"Sat 12 Dec","t":"15:15","ev":"MD","r":"SF","a":{"n":"Winner M28","w":1},"b":{"n":"Winner M17","w":1}},{"no":36,"day":"Sat 12 Dec","t":"15:30","ev":"MD","r":"SF","a":{"n":"Winner M7","w":1},"b":{"n":"Winner M8","w":1}},{"no":37,"day":"Sat 12 Dec","t":"16:15","ev":"MD","r":"F","a":{"n":"Winner M35","w":1},"b":{"n":"Winner M36","w":1}}]};
 
 /* results: match no -> "a" | "b"  (live version reads these from Supabase) */
-let RESULTS={},SCORES={},NOTES={},SETTINGS={announce:'',delay:0},OVR={},PEOPLE=[],ADMINS=['organiser@pension.gov.mv'];   /* SCORES: match no -> [games side A, games side B] */
+let META={},LOG=[],INFO={},RESULTS={},SCORES={},NOTES={},SETTINGS={announce:'',delay:0},OVR={},PEOPLE=[],ADMINS=['organiser@pension.gov.mv'];   /* SCORES: match no -> [games side A, games side B] */
 const PREVIEW_RESULTS={"2026-12-11T20:40":{1:"b",2:"b",3:"a",4:"a",5:"b",6:"a",7:"a",8:"b"},"2026-12-12T09:05":{1:"b",2:"b",3:"a",4:"a",5:"b",6:"a",7:"a",8:"b",9:"a",10:"b",11:"b",12:"b",13:"a",14:"a",15:"a",16:"b"}};
 PREVIEW_RESULTS["2026-12-12T13:40"]=Object.assign({},PREVIEW_RESULTS["2026-12-12T09:05"],{17:"a",18:"a",19:"a",20:"a",21:"a",22:"a",23:"b",24:"a",25:"a",26:"a",27:"a",28:"a",29:"b",30:"a",31:"b"});
 PREVIEW_RESULTS["2026-12-12T17:00"]=Object.assign({},PREVIEW_RESULTS["2026-12-12T13:40"],{32:"a",33:"b",34:"a",35:"a",36:"b",37:"a"});
@@ -603,7 +637,7 @@ $('meBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
 
 const preview=!(CONFIG.supabaseUrl&&CONFIG.supabaseAnonKey);
-if(preview){try{const d=JSON.parse(localStorage.getItem('pcb-preview')||'null');if(d)({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS}=d)}catch(_){}}
+if(preview){try{const d=JSON.parse(localStorage.getItem('pcb-preview')||'null');if(d){({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS}=d);INFO=d.INFO||{};LOG=d.LOG||[];META=d.META||{}}}catch(_){}}
 const boot=on=>{$('boot').hidden=!on;if(on)$('signin').style.display='none'};
 const showSignin=()=>{boot(false);if(!me)$('signin').style.display='grid'};
 if(!preview){$('demo').style.display='none';boot(true);
@@ -642,19 +676,19 @@ async function liveInner(u){
   sb.channel('live')
     .on('postgres_changes',{event:'*',schema:'public',table:'results'},p=>{const r=p.new,o=p.old;
       if(p.eventType==='DELETE'){delete RESULTS[o.match_no];delete SCORES[o.match_no];delete NOTES[o.match_no]}
-      else{RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];else delete SCORES[r.match_no];if(r.note)NOTES[r.match_no]=r.note;else delete NOTES[r.match_no]}softRefresh()})
+      else{META[r.match_no]={by:r.updated_by,at:r.updated_at};RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];else delete SCORES[r.match_no];if(r.note)NOTES[r.match_no]=r.note;else delete NOTES[r.match_no]}softRefresh()})
     .on('postgres_changes',{event:'*',schema:'public',table:'settings'},async()=>{const {data}=await sb.from('settings').select('*');loadSet(data);softRefresh()})
     .on('postgres_changes',{event:'*',schema:'public',table:'overrides'},async()=>{const {data}=await sb.from('overrides').select('*');loadOvr(data);softRefresh()})
     .subscribe();
   document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&me){const [{data:a},{data:b},{data:c}]=await Promise.all([sb.from('results').select('*'),sb.from('settings').select('*'),sb.from('overrides').select('*')]);if(a)loadRes(a);if(b)loadSet(b);if(c)loadOvr(c);softRefresh()}});
 }
-function loadRes(rs){RESULTS={};SCORES={};NOTES={};(rs||[]).forEach(r=>{RESULTS[r.match_no]=r.winner;if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];if(r.note)NOTES[r.match_no]=r.note})}
-function loadSet(rows){SETTINGS={announce:'',delay:0};(rows||[]).forEach(r=>{if(r.key==='announce')SETTINGS.announce=r.value||'';if(r.key==='delay')SETTINGS.delay=parseInt(r.value,10)||0})}
+function loadRes(rs){RESULTS={};SCORES={};NOTES={};META={};(rs||[]).forEach(r=>{RESULTS[r.match_no]=r.winner;META[r.match_no]={by:r.updated_by,at:r.updated_at};if(r.score_a!=null)SCORES[r.match_no]=[r.score_a,r.score_b];if(r.note)NOTES[r.match_no]=r.note})}
+function loadSet(rows){SETTINGS={announce:'',delay:0};INFO={};(rows||[]).forEach(r=>{if(r.key==='info'){try{INFO=JSON.parse(r.value||'{}')}catch(_){INFO={}}}if(r.key==='announce')SETTINGS.announce=r.value||'';if(r.key==='delay')SETTINGS.delay=parseInt(r.value,10)||0})}
 function loadOvr(rows){OVR={};(rows||[]).forEach(r=>OVR[r.match_no]={day:r.day,t:r.t})}
 async function loadPeople(){const [{data:p},{data:a}]=await Promise.all([sb.from('players').select('*'),sb.from('admins').select('*')]);
   const map={};(p||[]).forEach(r=>map[r.name]=r.email);PEOPLE=PLAYERS.map(n=>({name:n,email:map[n]||''}));ADMINS=(a||[]).map(r=>r.email).sort()}
 const fm=n=>{const w=n.trim().split(/\s+/);return (w.length>2?w.slice(0,-1):w).join(' ')};
-function persist(){if(!preview)return;try{localStorage.setItem('pcb-preview',JSON.stringify({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS}))}catch(_){}}
+function persist(){if(!preview)return;try{localStorage.setItem('pcb-preview',JSON.stringify({RESULTS,SCORES,NOTES,SETTINGS,OVR,PEOPLE,ADMINS,INFO,LOG,META}))}catch(_){}}
 function hi(n){const h=+new Date(now()).toLocaleString('en-GB',{hour:'numeric',hour12:false,timeZone:'Indian/Maldives'});
   const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   return `<h2 class="hi"><span class="hi-g">${g}${n?',':''}</span>${n?`<span class="hi-n">${esc(n)}</span>`:''}</h2>`}
@@ -663,8 +697,8 @@ let pendingRefresh=false;
 const typing=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches('input,textarea,select')&&a.closest('#app'))};
 function softRefresh(){if(typing()){pendingRefresh=true;persist();applyTimes();notice();return}refresh()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRefresh&&!typing()){pendingRefresh=false;refresh()}},200));
-function refresh(){persist();if(!me)return;applyTimes();notice();const v=location.hash.slice(1)||'home',V={home,draws,sched,admin};if(V[v]){const y=scrollY;V[v]();scrollTo(0,y)}}
-let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function refresh(){persist();if(!me)return;applyTimes();notice();const v=location.hash.slice(1)||'home',V={home,draws,sched,info,admin};if(V[v]){const y=scrollY;V[v]();scrollTo(0,y)}}
+let tt;function toast(t){lastMsg=t;const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
 $('orgBtn').onclick=()=>{$('sheet').classList.remove('on');enter({email:'organiser@'+CONFIG.domain,name:null,display:'Organiser',admin:true})};
 $('meUser').onclick=()=>{$('sheet').classList.remove('on');enter({email:'ibrahim.nabeel@'+CONFIG.domain,name:null,display:'Ibrahim Nabeel',admin:false})};
 $('ssoBtn').onclick=()=>{$('err').textContent='';
@@ -681,12 +715,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('
 
 /* ---------- views ---------- */
 let drawEv=null,onlyMine=false;
-function go(v){if(!['home','draws','sched'].concat(me&&me.admin?['admin']:[]).includes(v))v='home';
+function go(v){if(!['home','draws','sched','info'].concat(me&&me.admin?['admin']:[]).includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
   if(location.hash.slice(1)!==v||location.search)history.replaceState(null,'',location.pathname+'#'+v);
   const prev=curView;if(prev)SCR[prev]=scrollY;curView=v;
-  applyTimes();notice();({home,draws,sched,admin})[v]();scrollTo(0,prev===v?scrollY:(SCR[v]||0))}
+  applyTimes();notice();({home,draws,sched,info,admin})[v]();scrollTo(0,prev===v?scrollY:(SCR[v]||0))}
 const SCR={};let curView=null;
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){buzz();go(b.dataset.v)}};
 addEventListener('hashchange',()=>me&&go(location.hash.slice(1)));
@@ -801,6 +835,32 @@ function draws(){
   lastDrawEv=drawEv;
 }
 
+/* ---------- event info ---------- */
+const INFO_FIELDS=[['venue','Venue','e.g. Revival Stadium'],['map','Map link (optional)','Paste a Google Maps link'],['currency','Prize currency','MVR'],['s1','Singles: 1st prize','1,000'],['s2','Singles: 2nd prize','500'],['d1','Doubles: 1st prize','1,000'],['d2','Doubles: 2nd prize','500'],['rules','Rules & notes (one per line)','e.g. Bring your own racket\nShuttles provided']];
+const tbc='<span class="tbc">To be confirmed</span>';
+const INFO_DEF={venue:'Revival Stadium',map:'https://www.google.com/maps/place/Revival+Stadium/@4.1741416,73.5046978,17z/data=!3m1!4b1!4m6!3m5!1s0x3b3f7f00380b2d5d:0x8141105b66a8590b!8m2!3d4.1741416!4d73.5072727!16s%2Fg%2F11xn1hv8xb',currency:'MVR',s1:'1,000',s2:'500',d1:'1,000',d2:'500'};
+const IV=k=>(k in INFO)?INFO[k]:(INFO_DEF[k]||'');
+const lines=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function info(){
+  const ev=Object.keys(EV).map(k=>`<div class="ie" style="--c:var(--${k})"><i class="dot"></i><span>${EV[k]}</span><b>${D.events[k].entries} ${k==='MD'||k==='WD'?'pairs':'players'}</b></div>`).join('');
+  const days=[['Friday 11 December','4:00 – 6:00pm','8:00 – 10:00pm','Break 6:00 – 8:00pm'],['Saturday 12 December','9:00am – 12:00pm','1:00 – 5:00pm','Lunch 12:00 – 1:00pm · finals from 1:45pm']];
+  const auto=['Arrive 15 minutes before your first match each day. Your times are on your Home page.','Every player gets at least 30 minutes between matches.','Seeds are based on 2025 tournament points. Byes go to the top seeds.','Players on equal points were placed by draw.','One court, 15-minute match slots, 37 matches in total.'];
+  const rules=lines(IV('rules')),contacts=lines(IV('contacts'));
+  const cur=IV('currency'),num=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,tot=2*(num(IV('s1'))+num(IV('s2'))+num(IV('d1'))+num(IV('d2')));
+  const pz=v=>v?`<b>${esc(cur)} ${esc(v)}</b>`:tbc;
+  const tel=c=>{const m=c.match(/(\+?\d[\d\s-]{5,}\d)/);return m?`${esc(c)} <a class="call" href="tel:${m[1].replace(/[\s-]/g,'')}">Call</a>`:esc(c)};
+  $('v-info').innerHTML=`<h2 class="hello">Event info</h2>
+  <div class="igrid">
+   <section class="glass card"><div class="lbl">When</div>${days.map(d=>`<div class="iday"><b>${d[0]}</b><span>${d[1]}</span><span>${d[2]}</span><small>${d[3]}</small></div>`).join('')}</section>
+   <section class="glass card"><div class="lbl">Where</div><div class="ibig">${IV('venue')?esc(IV('venue')):tbc}</div>${IV('map')&&/^https?:\/\//.test(IV('map'))?`<a class="ibtn" href="${esc(IV('map'))}" target="_blank" rel="noopener">Open in Maps ↗</a>`:''}</section>
+   <section class="glass card prz"><div class="lbl">Prizes</div>
+     <div class="plist2">${[['Singles',"Men's & Women's Singles",'s1','s2'],['Doubles',"Mixed & Women's Doubles",'d1','d2']].map(([h,sub,a,b])=>`<div class="pg"><div class="pgh"><b>${h}</b><small>${sub}</small></div>
+       <div class="prow2"><span>🥇 1st</span><span class="amt">${pz(IV(a))}</span></div><div class="prow2"><span>🥈 2nd</span><span class="amt">${pz(IV(b))}</span></div></div>`).join('')}</div>
+     ${tot?`<div class="ptot">Total prize money <b>${esc(cur)} ${tot.toLocaleString('en-US')}</b><small>across all four events</small></div>`:''}</section>
+   <section class="glass card"><div class="lbl">Events</div><div class="ies">${ev}</div></section>
+   <section class="glass card"><div class="lbl">Important to keep in mind</div><ul class="iul">${auto.concat(rules).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></section>
+  </div>`;
+}
 function sched(){
   const isMine=m=>me.name&&[...names(side(m.a)),...names(side(m.b))].includes(me.name);
   const when={"Fri 11 Dec":"4:00–6:00pm and 8:00–10:00pm","Sat 12 Dec":"9:00am–12:00pm and 1:00–5:00pm · finals from 1:45pm · ceremony 4:30pm"};
@@ -814,17 +874,23 @@ function sched(){
   const om=$('om');if(om)om.onchange=()=>{onlyMine=om.checked;sched()};
 }
 /* ---------- organiser admin page ---------- */
-let adminTab='scores',scoreTab='todo';const EDIT=new Set();
+let adminTab='scores',scoreTab='todo';
+const whoShort=e=>(e||'').split('@')[0];
+const whenTxt=t=>{try{const d=new Date(t);return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Indian/Maldives'})+' '+fmt(d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Indian/Maldives'}))}catch(_){return ''}};
+let lastMsg='';
+async function logChange(action){const row={at:new Date().toISOString(),by:me.email,action};LOG.unshift(row);LOG=LOG.slice(0,300);persist();
+  if(sb){try{await sb.from('change_log').insert({by:me.email,action})}catch(_){}}}
+async function loadLog(){if(!sb)return;const {data,error}=await sb.from('change_log').select('*').order('at',{ascending:false}).limit(300);if(!error&&data){LOG=data;if(adminTab==='log')keepY(admin)}}const EDIT=new Set();
 async function dbw(fn){if(!sb)return true;const {error}=await fn(sb);if(error){toast('Not saved: '+error.message);return false}return true}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 const evShort={MS:'MS',WS:'WS',MD:'XD',WD:'WD'};
 function admin(){
-  const S=[['scores','Scores'],['times','Times'],['notice','Notice'],['people','People'],['data','Data']];
+  const S=[['scores','Scores'],['times','Times'],['notice','Notice'],['info','Info'],['people','People'],['log','Log'],['data','Data']];
   const played=Object.keys(RESULTS).length;
   $('v-admin').innerHTML=`<h2 class="hello">Admin</h2>
   <p class="shint">${played} of ${D.sched.length} matches played${SETTINGS.delay?` · running <b>${SETTINGS.delay} min late</b>`:''}${SETTINGS.announce?' · notice is live':''}. Every change here reaches all players straight away.</p>
   <div class="seg glass pill" role="tablist" aria-label="Admin sections">${S.map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===adminTab}">${l}</button>`).join('')}</div>
-  <div id="asec">${({scores:aScores,times:aTimes,notice:aNotice,people:aPeople,data:aData})[adminTab]()}</div>`;
+  <div id="asec">${({scores:aScores,times:aTimes,notice:aNotice,info:aInfo,people:aPeople,log:aLog,data:aData})[adminTab]()}</div>`;
   restoreDrafts();
 }
 
@@ -850,7 +916,7 @@ function admH(m){const a=side(m.a),b=side(m.b);
   if(!ed)return `<div class="adm sc locked">
     <span class="nm${r==='a'?' win':''}">${esc(short(a.n))}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='a'?esc(NOTES[m.no]):'–'):sc[0]}</b>
     <span class="nm${r==='b'?' win':''}">${esc(short(b.n))}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='b'?esc(NOTES[m.no]):'–'):sc[1]}</b>
-    <div class="act"><span class="saved">🔒 Saved${NOTES[m.no]?' · '+esc(NOTES[m.no]):''}</span>${lt?`<span>Locked: M${lt.no} already has a result. Clear that first to edit.</span>`:`<button type="button" class="ghost" data-act="edit" data-no="${m.no}">Edit</button>`}</div></div>`;
+    <div class="act"><span class="saved">🔒 Saved${NOTES[m.no]?' · '+esc(NOTES[m.no]):''}${META[m.no]&&META[m.no].by?`<small class="by">by ${esc(whoShort(META[m.no].by))} · ${esc(whenTxt(META[m.no].at))}</small>`:''}</span>${lt?`<span>Locked: M${lt.no} already has a result. Clear that first to edit.</span>`:`<button type="button" class="ghost" data-act="edit" data-no="${m.no}">Edit</button>`}</div></div>`;
   return `<form class="adm sc${r?' editing':''}" data-act="score" data-no="${m.no}" autocomplete="off">
     <label class="nm${r==='a'?' win':''}" for="sa${m.no}">${esc(short(a.n))}</label><input id="sa${m.no}" name="a" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[0]}" aria-label="Games won by ${esc(a.n)}">
     <label class="nm${r==='b'?' win':''}" for="sb${m.no}">${esc(short(b.n))}</label><input id="sb${m.no}" name="b" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[1]}" aria-label="Games won by ${esc(b.n)}">
@@ -861,6 +927,16 @@ function admH(m){const a=side(m.a),b=side(m.b);
       <button type="button" class="ghost" data-act="wo" data-no="${m.no}" data-w="b">${esc(short(b.n))} advances</button></div></details></form>`}
 
 /* --- times --- */
+function aInfo(){
+  return `<div class="glass card ac"><h3>Event info</h3><p class="ah">What players see on the Info tab. Dates, times, events and the standard notes fill in automatically. Add the rest here.</p>
+  <form data-act="info" class="ifm">${INFO_FIELDS.map(([k,l,ph])=>`<label class="ifl"><span>${l}</span>${k==='rules'?`<textarea name="${k}" rows="4" placeholder="${esc(ph)}">${esc(IV(k))}</textarea>`:`<input name="${k}" placeholder="${esc(ph)}" value="${esc(IV(k))}">`}</label>`).join('')}
+  <div class="arow"><button class="primary">Save info</button><button type="button" class="ghost" data-act="infoview">View as players see it</button></div></form></div>`;
+}
+function aLog(){
+  if(sb&&!aLog.loaded){aLog.loaded=true;loadLog()}
+  return `<div class="glass card ac"><h3>Change log <span class="cnt">${LOG.length}</span></h3><p class="ah">Every change made from this page, newest first: scores, walkovers, time changes, notices, info, people and resets.</p>
+  ${LOG.length?`<ol class="loglist">${LOG.map(r=>`<li><div class="lt">${esc(whenTxt(r.at))}</div><div class="la">${esc(r.action)}</div><div class="lb">by ${esc(whoShort(r.by))}</div></li>`).join('')}</ol>`:'<div class="empty">No changes yet.</div>'}</div>`;
+}
 function aTimes(){
   const rows=[...D.sched].sort((x,y)=>ts(x)-ts(y));
   return `<div class="glass card ac"><h3>Running late</h3><p class="ah">Pushes back every match that hasn't been played yet. Players see the new times and a notice.</p>
@@ -928,9 +1004,11 @@ A.addEventListener('input',e=>{const k=dkey(e.target);if(!k)return;DRAFT[k]=e.ta
   const sa=A.querySelector('[data-act=saveall]');if(sa){const n=A.querySelectorAll('form.prow.dirty').length;sa.hidden=!n;sa.textContent=`Save all changes (${n})`}});
 A.addEventListener('input',e=>{const i=e.target;if(i.name==='a'&&i.closest('form.sc')&&/^\d$/.test(i.value)){const b=i.form.b;b.focus();b.select()}
   if(i.name==='b'&&i.closest('form.sc')&&/^\d$/.test(i.value)&&i.form.a.value!=='')i.form.querySelector('.save').focus({preventScroll:true})});
+const act0=b=>b&&b.dataset?b.dataset.act:'';
 A.addEventListener('click',async e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const t=$(j.dataset.jump);if(t)t.scrollIntoView({block:'start',behavior:'smooth'});return}
   const b=e.target.closest('button');if(!b||!me||!me.admin)return;
   if(b.dataset.rf){resFilter=b.dataset.rf;keepY(admin);return}
+  if(act0(b)==='infoview'){go('info');return}
   if(b.dataset.sec){buzz();adminTab=b.dataset.sec;admin();return}
   const act=b.dataset.act;if(!act)return;
   if(act==='edit'){const n=+b.dataset.no;EDIT.add(n);keepY(admin);setTimeout(()=>{const x=$('sa'+n);if(x)x.focus({preventScroll:true})},50);return}
@@ -941,7 +1019,7 @@ A.addEventListener('click',async e=>{const j=e.target.closest('[data-jump]');if(
   if(act==='wo'){const w=b.dataset.w,note=b.closest('form').note.value,lt=laterOf(no);
     if(lt&&RESULTS[no]&&RESULTS[no]!==w){toast(`Clear M${lt.no} first`);b.disabled=false;return}
     ok=await dbw(c=>c.from('results').upsert({match_no:no,winner:w,score_a:null,score_b:null,note,updated_by:me.email}));
-    if(ok){EDIT.delete(no);RESULTS[no]=w;delete SCORES[no];NOTES[no]=note;toast(`${short(side(M[no][w]).n)} advances (${note})`)}}
+    if(ok){META[no]={by:me.email,at:new Date().toISOString()};EDIT.delete(no);RESULTS[no]=w;delete SCORES[no];NOTES[no]=note;toast(`${short(side(M[no][w]).n)} advances (${note})`)}}
   if(act==='dreset'){ok=await dbw(c=>c.from('settings').upsert({key:'delay',value:'0'}));if(ok){SETTINGS.delay=0;toast('Back on schedule')}}
   if(act==='oreset'){ok=await dbw(c=>c.from('overrides').delete().eq('match_no',no));if(ok){delete OVR[no];toast(`M${no} back to its published time`)}}
   if(act==='oclearall'){ok=await dbw(c=>c.from('overrides').delete().gte('match_no',0));if(ok){OVR={};toast('All match moves undone')}}
@@ -950,8 +1028,9 @@ A.addEventListener('click',async e=>{const j=e.target.closest('[data-jump]');if(
   if(act==='dl'){try{downloadCSV();toast('Downloaded. Check your Downloads folder')}catch(_){toast('Download blocked here. Use Copy instead')}b.disabled=false;return}
   if(act==='saveall'){const fs=[...A.querySelectorAll('form.prow.dirty')];let done=0,bad=0;
     for(const f of fs){const r=await savePlayer(f.dataset.name,f.em.value);if(r){clearDraft(f);done++}else bad++}
-    toast(bad?`${done} saved, ${bad} need fixing (still outlined)`:`${done} player email${done===1?'':'s'} saved`);b.disabled=false;buzz();keepY(refresh);return}
+    toast(bad?`${done} saved, ${bad} need fixing (still outlined)`:`${done} player email${done===1?'':'s'} saved`);if(done)logChange(`Linked ${done} player email${done===1?'':'s'} (Save all)`);b.disabled=false;buzz();keepY(refresh);return}
   if(act==='copy'){const t=$('csv');try{await navigator.clipboard.writeText(t.value);toast('Copied. Paste into Excel or Sheets')}catch(_){t.focus();t.select();toast('Selected. Press Ctrl/Cmd+C to copy')}b.disabled=false;return}
+  if(ok&&['clear','wo','dreset','oreset','oclearall','nclear','rmadmin'].includes(act))logChange(lastMsg);
   buzz();keepY(refresh);if(act==='wo'&&ok)toNext();
 });
 async function savePlayer(name,raw,btn){const em=raw.trim().toLowerCase();
@@ -962,13 +1041,16 @@ async function savePlayer(name,raw,btn){const em=raw.trim().toLowerCase();
   if(ok)PEOPLE.find(p=>p.name===name).email=em;return ok?(em?1:2):false}
 A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!me.admin)return;e.preventDefault();
   const act=f.dataset.act,btn=f.querySelector('button:not([type=button])');let ok=true;const no=+f.dataset.no;
+  if(act==='info'){const v={};INFO_FIELDS.forEach(([k])=>v[k]=(f[k].value||'').trim());
+    if(v.map&&!/^https?:\/\//.test(v.map))return toast('Map link must start with https://');
+    btn.disabled=true;ok=await dbw(c=>c.from('settings').upsert({key:'info',value:JSON.stringify(v)}));if(ok){INFO=v;toast('Event info saved')}}
   if(act==='score'){const sa=parseInt(f.a.value,10),sb2=parseInt(f.b.value,10);
     if(!(sa>=0&&sb2>=0))return toast('Enter the games won by both sides');
     if(sa===sb2)return toast('Scores can’t be level: one side must win');
     const w=sa>sb2?'a':'b',lt=laterOf(no);
     if(lt&&RESULTS[no]&&RESULTS[no]!==w)return toast(`Clear M${lt.no} first: the winner already played it`);
     btn.disabled=true;ok=await dbw(c=>c.from('results').upsert({match_no:no,winner:w,score_a:sa,score_b:sb2,note:null,updated_by:me.email}));
-    if(ok){EDIT.delete(no);RESULTS[no]=w;SCORES[no]=[sa,sb2];delete NOTES[no];
+    if(ok){META[no]={by:me.email,at:new Date().toISOString()};EDIT.delete(no);RESULTS[no]=w;SCORES[no]=[sa,sb2];delete NOTES[no];
       const nx=D.sched.find(x=>x.a.n==='Winner M'+no||x.b.n==='Winner M'+no),wn=side(M[no][w]).n;
       toast(nx?`${short(wn)} won ${Math.max(sa,sb2)}–${Math.min(sa,sb2)} → moved to M${nx.no}`:`${short(wn)} won the final!`)}}
   if(act==='delay'){const d=parseInt(f.d.value,10)||0;if(d<0||d>240)return toast('Delay must be 0–240 minutes');
@@ -976,7 +1058,7 @@ A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!
   if(act==='ovr'){const day=f.day.value,t=f.t.value;if(!/^\d\d:\d\d$/.test(t))return toast('Pick a start time');
     btn.disabled=true;ok=await dbw(c=>c.from('overrides').upsert({match_no:no,day,t,updated_by:me.email}));if(ok){OVR[no]={day,t};toast(`M${no} moved to ${day.slice(0,3)} ${fmt(t)}`)}}
   if(act==='notice'){const v=f.txt.value.trim();btn.disabled=true;ok=await dbw(c=>c.from('settings').upsert({key:'announce',value:v}));if(ok){SETTINGS.announce=v;toast(v?'Notice published':'Notice cleared')}}
-  if(act==='player'){const r=await savePlayer(f.dataset.name,f.em.value,btn);ok=r;if(r){clearDraft(f);toast(r===2?`${f.dataset.name} unlinked`:`${f.dataset.name} linked`)}if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);return}
+  if(act==='player'){const r=await savePlayer(f.dataset.name,f.em.value,btn);ok=r;if(r){clearDraft(f);toast(r===2?`${f.dataset.name} unlinked`:`${f.dataset.name} linked`);logChange(r===2?`Unlinked ${f.dataset.name}`:`Linked ${f.dataset.name} → ${f.em.value.trim().toLowerCase()}`)}if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);return}
   if(act==='player_old'){const name=f.dataset.name,em=f.em.value.trim().toLowerCase();
     if(em&&!em.endsWith('@'+CONFIG.domain))return toast(`Use an @${CONFIG.domain} email`);
     if(em&&PEOPLE.some(p=>p.email===em&&p.name!==name))return toast('That email is already linked to another player');
@@ -986,7 +1068,7 @@ A.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act||!me||!
     btn.disabled=true;ok=await dbw(c=>c.from('admins').insert({email:em}));if(ok){ADMINS=[...ADMINS,em].sort();toast(`${em} is now an organiser`)}}
   if(act==='reset'){if(f.c.value.trim()!=='RESET')return toast('Type RESET to confirm');
     btn.disabled=true;ok=await dbw(c=>c.from('results').delete().gte('match_no',0));if(ok){RESULTS={};SCORES={};NOTES={};toast('All scores cleared')}}
-  if(ok)clearDraft(f);if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);if(act==='score'&&ok)toNext();
+  if(ok){clearDraft(f);if(['score','delay','ovr','notice','addadmin','reset','info'].includes(act))logChange(act==='notice'?(SETTINGS.announce?'Notice published: “'+SETTINGS.announce+'”':'Notice cleared'):act==='score'?`M${no} score ${f.a.value}–${f.b.value}: ${lastMsg}`:lastMsg)}if(!ok&&btn)btn.disabled=false;buzz();keepY(refresh);if(act==='score'&&ok)toNext();
 });
 if(preview){$('pvReset').onclick=()=>{try{localStorage.removeItem('pcb-preview')}catch(_){}RESULTS={};SCORES={};NOTES={};SETTINGS={announce:'',delay:0};OVR={};PEOPLE=PLAYERS.map(n=>({name:n,email:''}));ADMINS=['organiser@pension.gov.mv'];$('clock').value='';clock='';refresh();toast('Preview data cleared')};
   try{const u=JSON.parse(localStorage.getItem('pcb-user')||'null');if(u)enter(u)}catch(_){}}
