@@ -390,6 +390,39 @@ body.kb #app{padding-bottom:24px}
 .bracket .rh{text-align:center}
 .bracket .champ{width:auto;white-space:normal!important;min-width:0!important}
 .bracket .champ span{overflow-wrap:anywhere}
+/* phone: calmer type, smooth sideways chart */
+.bk{scroll-snap-type:none!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.bracket .rh{scroll-snap-align:none}
+[data-device=phone] .mini{padding:10px 12px}
+[data-device=phone] .mini .h{font-size:12px}
+[data-device=phone] .mini .h b{font-size:15px}
+[data-device=phone] .mini .tag{font-size:12px}
+[data-device=phone] .mini .p{font-size:14.5px;line-height:1.35}
+[data-device=phone] .mini .p em{font-size:12px;margin:0 5px}
+[data-device=phone] .mini .p em.sc2{font-size:13px}
+[data-device=phone] section.day{padding:14px}
+[data-device=phone] .day h2{font-size:22px}
+[data-device=phone] .day .when{font-size:12.5px}
+[data-device=phone] .brk{font-size:13.5px;padding:9px 14px}
+[data-device=phone] .lbl{font-size:13px}
+[data-device=phone] .next .time{font-size:48px}
+[data-device=phone] .vs b{font-size:17px}.vs span{font-size:14px}
+[data-device=phone] .steps .r{font-size:14.5px}[data-device=phone] .steps .w{font-size:13.5px}
+[data-device=phone] .road h3{font-size:19px}
+[data-device=phone] .dhead h2{font-size:24px}
+[data-device=phone] .dhead span,[data-device=phone] .swipe{font-size:12.5px}
+[data-device=phone] .bracket .bx .slot{font-size:12px;height:28px}
+[data-device=phone] .bracket.stk .bx .slot{height:38px}
+[data-device=phone] .bracket .two{font-size:11px}
+[data-device=phone] .bracket .rh{font-size:13px!important}
+[data-device=phone] .bracket .bx .m{font-size:10px}
+[data-device=phone] .bracket .champ{font-size:13.5px!important}
+[data-device=phone] .seg button{font-size:13px;min-height:40px;padding:0 12px}
+[data-device=phone] .chw{font-size:16px}[data-device=phone] .chh h3{font-size:19px}
+[data-device=phone] .sc .nm{font-size:14.5px}
+[data-device=phone] .hi-n{font-size:24px}
+.bracket{margin:0 auto}
+.bracket .champ{box-sizing:border-box}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -680,8 +713,10 @@ function rails(){const t=$('vtree');if(!t)return;const sv=$('vrails'),B=t.getBou
   sv.setAttribute('width',B.width);sv.setAttribute('height',B.height);sv.innerHTML=`<path d="${d}" fill="none" stroke="#a8d4ff" stroke-opacity=".9" stroke-width="2"/>`}
 const segH=()=>`<div class="seg glass pill" role="group" aria-label="Event">${Object.keys(EV).map(k=>`<button data-e="${k}" aria-pressed="${k===drawEv}"><i class="dot" style="--c:var(--${k})"></i>${EV[k]}</button>`).join('')}</div>`;
 function bindSeg(){const seg=$('v-draws').querySelector('.seg');seg.onclick=ev=>{const b=ev.target.closest('button');if(b){buzz();drawEv=b.dataset.e;draws()}};const on=seg.querySelector('[aria-pressed=true]');if(on)seg.scrollLeft=on.offsetLeft-12}
-let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(me&&$('v-draws').classList.contains('on'))draws()},150)});
+let rzT,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rzT);rzT=setTimeout(()=>{if(me&&$('v-draws').classList.contains('on'))draws()},150)});
+let lastDrawEv=null;
 function draws(){
+  const oldBk=$('v-draws').querySelector('.bk'),keepX=oldBk&&lastDrawEv===drawEv?oldBk.scrollLeft:null;
   const mine=me.name?Object.keys(EV).filter(k=>D.sched.some(m=>m.ev===k&&(names(m.a).includes(me.name)||names(m.b).includes(me.name)))):[];
   if(!drawEv)drawEv=mine[0]||'MS';
   const e=D.events[drawEv],R=e.rounds,dbl=drawEv==='MD'||drawEv==='WD';
@@ -689,8 +724,8 @@ function draws(){
   /* bracket chart on every device; compact sizing on phones, doubles names stacked */
   if(portrait()){vdraw(e,R,dbl,meIn,mine);return}
   const sm=document.documentElement.dataset.device==='phone'||innerWidth<700,stack=dbl;
-  const avail=Math.max(600,$('v-draws').clientWidth-34),G=sm?26:34,CWf=sm?170:190,W=sm?(dbl?204:192):Math.max(170,Math.min(dbl?240:228,Math.floor((avail-CWf-8)/R.length)-G)),SH=stack?40:30,BH=SH*2+2,slot=BH+(sm?30:34),top=sm?36:40;
-  const n=R[0].m.length,H=n*slot+top+10,CW=CWf,width=R.length*(W+G)+CW+8;
+  const avail=Math.max(600,$('v-draws').clientWidth-34),G=sm?26:34,CWf=sm?170:190,W=sm?(dbl?204:192):Math.max(170,Math.min(dbl?240:228,Math.floor((avail-CWf)/R.length)-G)),SH=stack?40:30,BH=SH*2+2,slot=BH+(sm?30:34),top=sm?36:40;
+  const n=R[0].m.length,H=n*slot+top+10,CW=CWf,width=R.length*(W+G)+CW;
   let boxes='',lines='';
   R.forEach((rd,ri)=>{const x=ri*(W+G);boxes+=`<div class="rh r-${rd.r}" style="left:${x}px;width:${W}px">${RN[rd.r]}</div>`;const span=slot*n/rd.m.length;
     rd.m.forEach((xm,i)=>{const m=full(xm),cy=top+span*(i+.5);
@@ -705,7 +740,8 @@ function draws(){
   const on=seg.querySelector('[aria-pressed=true]');if(on)seg.scrollLeft=on.offsetLeft-12;
   /* open the chart at the player's own match */
   const bk=$('v-draws').querySelector('.bk'),my=bk.querySelector('.bx.isme');
-  if(my&&sm){bk.scrollLeft=Math.max(0,my.offsetLeft-(bk.clientWidth-my.offsetWidth)/2)}
+  if(keepX!==null)bk.scrollLeft=keepX;else if(my&&sm){bk.scrollLeft=Math.max(0,my.offsetLeft-(bk.clientWidth-my.offsetWidth)/2)}
+  lastDrawEv=drawEv;
 }
 
 function sched(){
