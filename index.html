@@ -526,7 +526,7 @@ async function live(u){
   const [{data:pl},{data:rs},{data:ad},{data:st},{data:ov}]=await Promise.all([sb.from('players').select('name').eq('email',em).maybeSingle(),sb.from('results').select('*'),sb.from('admins').select('email').eq('email',em).maybeSingle(),sb.from('settings').select('*'),sb.from('overrides').select('*')]);
   loadRes(rs);loadSet(st);loadOvr(ov);
   if(ad)await loadPeople();
-  enter({email:em,name:pl?pl.name:null,admin:!!ad});
+  const md=u.user_metadata||{};enter({email:em,name:pl?pl.name:null,display:md.full_name||md.name||null,admin:!!ad});
   /* live updates: every phone refreshes the moment an organiser changes anything */
   sb.channel('live')
     .on('postgres_changes',{event:'*',schema:'public',table:'results'},p=>{const r=p.new,o=p.old;
