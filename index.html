@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://renvkqikfdsdxmolanas.supabase.co wss://renvkqikfdsdxmolanas.supabase.co; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2a66">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -595,6 +595,14 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 .pgh .pair{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
 .pgh .pair{margin-left:0!important;order:3}.pgh small+.pair{margin-top:2px}
 @media(min-width:700px){.pgh .pair{margin-left:auto!important}}
+.schg{border:1px solid rgba(255,150,60,.55);box-shadow:0 0 0 1px rgba(255,150,60,.15),0 0 28px rgba(255,140,40,.25)}
+.schg .lbl span:first-child{color:#ffb36b}
+.schg ul{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:8px}
+.schg li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.schg li .dot{margin-top:6px;flex:none}
+.schg li div{display:grid;gap:2px}.schg li span{font-size:14px;opacity:.95}
+.schg s{opacity:.6;margin-left:6px}
+.schg button{width:100%;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff9a3c,#ff6a2b);box-shadow:0 6px 18px rgba(255,120,40,.35);cursor:pointer}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -889,6 +897,14 @@ function champsCard(){
   return `<section class="glass card span chcard"><div class="chh"><span class="chi">${TRO}</span><div><h3>${all?'Champions 2026':'Champions so far'}</h3><p>${all?'Congratulations to all our winners!':rows.length+' of 4 finals decided'}</p></div></div>
   <div class="chg">${rows.map(r=>`<div class="chr" style="--c:var(--${r.k})"><div class="che"><i class="dot"></i>${EV[r.k]}</div><div class="chw">${esc(r.win).replace(' / ','<br>')}</div><div class="chru">Runner-up: ${esc(r.ru)}${r.sc?` · <b>${esc(r.sc)}</b>`:''}</div>${me.name&&names({n:r.win}).includes(me.name)?'<span class="chyou">That\'s you! 🎉</span>':''}</div>`).join('')}</div></section>`;
 }
+/* schedule-change alert: remembers each player's match times on this device and flags any that moved */
+const seenKey=()=>'pcb-seen-'+me.email;
+function slotKey(m){const o=OVR[m.no];return (o?o.day:m.day0)+'|'+(o?o.t:m.t0)}
+function schedChanges(steps){let old=null;try{old=JSON.parse(localStorage.getItem(seenKey())||'null')}catch(_){}
+  const cur={};steps.forEach(s=>{if(!s.res)cur[s.m.no]=slotKey(s.m)});
+  if(!old){try{localStorage.setItem(seenKey(),JSON.stringify(cur))}catch(_){}return []}
+  return steps.filter(s=>!s.res&&old[s.m.no]&&old[s.m.no]!==cur[s.m.no]).map(s=>({s,was:old[s.m.no].split('|')}))}
+function ackSched(){const R=roads(me.name),cur={};R.forEach(r=>r.steps.forEach(s=>{if(!s.res)cur[s.m.no]=slotKey(s.m)}));try{localStorage.setItem(seenKey(),JSON.stringify(cur))}catch(_){}home()}
 function home(){
   const el=$('v-home');
   if(!me.name){el.innerHTML=`${hi(me.display?fm(me.display):'')}<div class="chips"><span class="chip">${esc(me.email)}</span>${me.admin?'<span class="chip orgnote">Organiser</span>':''}</div>
@@ -897,6 +913,10 @@ function home(){
   const open=all.filter(s=>!s.res).sort((x,y)=>ts(x.m)-ts(y.m));
   const next=open.find(s=>!s.cond&&ts(s.m)+15*6e4>now())||open.find(s=>!s.cond);
   const alive=R.some(r=>!r.steps.some(s=>s.res==='lost'));
+  const ch=schedChanges(all),dd=d=>d.replace('Fri','Friday').replace('Sat','Saturday');
+  const chH=ch.length?`<div class="glass card span schg"><div class="lbl"><span>⚠️ Your schedule has changed</span><span>${ch.length} match${ch.length>1?'es':''}</span></div>
+    <ul>${ch.map(({s,was})=>`<li style="--c:var(--${s.ev})"><i class="dot"></i><div><b>M${s.m.no} · ${EV[s.ev]} ${RN[s.m.r]}</b><span>Now <b>${dd(s.m.day).split(' ')[0]} ${fmt(s.m.t)}</b> <s>was ${dd(was[0]).split(' ')[0]} ${fmt(was[1])}</s></span></div></li>`).join('')}</ul>
+    <button class="primary" type="button" id="schgOk">Got it</button></div>`:'';
   let nextH;
   if(next){const o=next.opp;nextH=`<div class="glass card next" style="--c:var(--${next.ev})"><div class="lbl"><span>Your next match</span><span>M${next.m.no}</span></div>
     <div class="ev">${EV[next.ev]} · ${RN[next.m.r]}</div><div class="time">${fmt(next.m.t)}</div><div class="day">${next.m.day.replace('Fri','Friday').replace('Sat','Saturday')} · arrive 15 min early</div>
@@ -910,9 +930,10 @@ function home(){
       const st=s.res==='won'?`<span class="st wn">Won${scT}</span>`:s.res==='lost'?`<span class="st ls">Lost${scT}</span>`:s.cond?'<span class="st i">If you win</span>':'<span class="st c">Confirmed</span>';
       return `<li class="${cls}"><div class="r">${RN[s.m.r]} · ${s.m.day.slice(0,3)} ${fmt(s.m.t)}${st}</div><div class="w">M${s.m.no} · vs ${esc(oppTxt(s.opp))}</div></li>`}).join('')}</ol></div>`).join('');
   el.innerHTML=`${hi(fm(me.name))}<div class="chips">${R.map(r=>`<span class="chip" style="--c:var(--${r.ev})"><i></i>${EV[r.ev]}</span>`).join('')}</div>
-  <div class="grid">${champsCard()}${a2hs()}${nextH}<div class="glass card"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div>
+  <div class="grid">${chH}${champsCard()}${a2hs()}${nextH}<div class="glass card"><div class="lbl">On court</div><div class="court">${courtNow()}</div></div>
   <div class="glass card span"><div class="lbl">When to arrive</div><div class="arrive"><div><span>Friday 11 Dec</span><b>${firstOn('Fri 11 Dec')}</b></div><div><span>Saturday 12 Dec</span><b>${firstOn('Sat 12 Dec')}</b></div></div></div>
   <div class="span"><div class="lbl" style="margin:6px 4px 10px">Your road to the final</div><div class="road">${roadH}</div></div></div>`;
+  const ok=$('schgOk');if(ok)ok.onclick=ackSched;
 }
 
 function slotH(s,m,stack){const v=side(s),isMe=me.name&&names(v).includes(me.name);
