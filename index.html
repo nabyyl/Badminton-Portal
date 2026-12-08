@@ -608,7 +608,7 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 .rjump button{flex:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .rules .rcard{scroll-margin-top:90px}
 .rkey{border:1px solid rgba(255,150,60,.45);box-shadow:0 0 24px rgba(255,140,40,.18)}
-.rchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.rchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}
 .rchips div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 6px;text-align:center}
 .rchips b{display:block;font:700 26px/1.1 Montserrat,Poppins,sans-serif;color:#fff}.rchips span{font-size:12px;color:var(--mute)}
 .rlead{margin:4px 0 10px;color:var(--mute);font-size:14px}
@@ -622,6 +622,7 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 @media(min-width:900px){.rules{grid-template-columns:1fr 1fr}}
 .rjump button:first-child{margin-left:auto}.rjump button:last-child{margin-right:auto}
 @media(min-width:900px){.igrid>.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:600px){.rchips{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -1078,7 +1079,8 @@ function mapBox(){
 const RULES=[
  {k:'score',h:'Scoring',key:1,items:[
    ['Game length','Each game is played to <b>15 points</b>.'],
-   ['No deuce','There is no deuce. The first side to reach 15 points wins the game, so at 14–14 the next point wins.'],
+   ['Deuce at 14–all','At 14–all, a side must lead by <b>2 points</b> to win the game (for example 16–14).'],
+   ['21-point cap','A game is capped at <b>21 points</b>. At 20–all, the next point wins the game.'],
    ['Interval','A mandatory <b>60-second</b> interval is taken between games.']]},
  {k:'serve',h:'Serving',items:[
    ['Singles position','Serve from the <b>right</b> service court when your score is even, and from the <b>left</b> when it is odd.'],
@@ -1109,7 +1111,7 @@ const RULES=[
 let infoTab='event';
 function rulesH(){
   const card=r=>`<section class="glass card rcard${r.key?' rkey':''}" id="rule-${r.k}"><div class="lbl">${r.h}</div>
-   ${r.k==='score'?`<div class="rchips"><div><b>15</b><span>points a game</span></div><div><b>No</b><span>deuce</span></div><div><b>60s</b><span>between games</span></div></div>`:''}
+   ${r.k==='score'?`<div class="rchips"><div><b>15</b><span>points a game</span></div><div><b>+2</b><span>lead to win from 14–all</span></div><div><b>21</b><span>point cap</span></div><div><b>60s</b><span>between games</span></div></div>`:''}
    ${r.lead?`<p class="rlead">${r.lead}</p>`:''}
    ${r.items?`<dl class="rdl">${r.items.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`:''}
    ${r.list?`<ul class="iul">${r.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
@@ -1128,7 +1130,7 @@ function info(){
 function infoEvent(){
   const ev=Object.keys(EV).map(k=>`<div class="ie" style="--c:var(--${k})"><i class="dot"></i><span>${EV[k]}</span><b>${D.events[k].entries} ${k==='MD'||k==='WD'?'pairs':'players'}</b></div>`).join('');
   const days=[['Friday 18 December','4:00 – 6:00pm','8:00 – 10:00pm','Break 6:00 – 8:00pm'],['Saturday 19 December','9:00am – 12:00pm','1:00 – 5:00pm','Lunch 12:00 – 1:00pm · finals 3:00 – 4:30pm · ceremony 4:30 – 5:00pm']];
-  const auto=['Arrive 30 minutes before your first match each day for warm-up and check-in. Your times are on your Home page.','Games are to 15 points with no deuce. Full rules are in the Rules tab above.','Not on court within 5 minutes of your match time = walkover to your opponent.','Every player gets at least 30 minutes between matches.','Seeds are based on 2025 tournament points. Byes go to the top seeds.','Players on equal points were placed by draw.',`One court, 15-minute match slots, ${D.sched.length} matches in total.`];
+  const auto=['Arrive 30 minutes before your first match each day for warm-up and check-in. Your times are on your Home page.','Games are to 15 points; from 14–all a 2-point lead wins, capped at 21.','Not on court within 5 minutes of your match time = walkover to your opponent.','Every player gets at least 30 minutes between matches.','Seeds are based on 2025 tournament points. Byes go to the top seeds.','Players on equal points were placed by draw.',`One court, 15-minute match slots, ${D.sched.length} matches in total.`];
   const rules=lines(IV('rules')),contacts=lines(IV('contacts'));
   const cur=IV('currency'),num=v=>parseFloat(String(v||'').replace(/[^\d.]/g,''))||0,tot=2*(num(IV('s1'))+num(IV('s2'))+num(IV('d1'))+num(IV('d2')));
   const pz=v=>v?`<b>${esc(cur)} ${esc(v)}</b>`:tbc;
