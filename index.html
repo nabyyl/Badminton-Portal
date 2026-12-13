@@ -624,6 +624,9 @@ form.dirty input,form.dirty textarea,form.dirty select{border-color:var(--shuttl
 @media(min-width:900px){.igrid>.card:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){.rchips{grid-template-columns:repeat(2,1fr)}}
 .evcard{display:flex;flex-direction:column}.evcard .ies{flex:1;display:grid;grid-auto-rows:1fr;align-content:stretch}.evcard .ie{height:100%;box-sizing:border-box}
+.two{display:flex;flex-direction:column;gap:3px}.vt .slot:has(.two){padding-top:7px;padding-bottom:7px;height:auto}.stk .bx .slot:has(.two){height:56px!important;padding:0;align-items:center}.two i{font-style:normal;display:block}
+.nm:has(.nm2){white-space:normal;display:flex;flex-direction:column;gap:3px}.nm2{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.admtabs button{padding-left:10px!important;padding-right:10px!important;font-size:14px}}
 </style></head><body>
 <div class="scene" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <svg class="court" viewBox="0 0 610 1340" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="570" height="1300"/><line x1="65" y1="20" x2="65" y2="1320"/><line x1="545" y1="20" x2="545" y2="1320"/><line x1="20" y1="472" x2="590" y2="472"/><line x1="20" y1="868" x2="590" y2="868"/><line x1="305" y1="20" x2="305" y2="472"/><line x1="305" y1="868" x2="305" y2="1320"/><line x1="20" y1="96" x2="590" y2="96"/><line x1="20" y1="1244" x2="590" y2="1244"/></g><line x1="0" y1="670" x2="610" y2="670" stroke="#ff6a13" stroke-width="9"/><line x1="0" y1="670" x2="610" y2="670" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg></div>
@@ -932,6 +935,8 @@ function schedChanges(steps){const old=readSeen(),cur={};steps.forEach(s=>{if(!s
   if(!old){saveSeen(cur);return []}
   return steps.filter(s=>{const k=MID[s.m.no];return !s.res&&old[k]&&wk(old[k])!==cur[k]}).map(s=>({s,was:old[MID[s.m.no]].split('|')}))}
 function ackSched(){const R=roads(me.name),cur={};R.forEach(r=>r.steps.forEach(s=>{if(!s.res)cur[MID[s.m.no]]=slotKey(s.m)}));saveSeen(cur);home()}
+/* admin: doubles pairs on two lines instead of cut off */
+const nmH=n=>{const x=short(n);return x.includes(' / ')?x.split(' / ').map(v=>`<i class="nm2">${esc(v)}</i>`).join(''):esc(x)};
 function home(){
   const el=$('v-home');
   if(!me.name){el.innerHTML=`${hi(me.display?fm(me.display):'')}<div class="chips"><span class="chip">${esc(me.email)}</span>${me.admin?'<span class="chip orgnote">Organiser</span>':''}</div>
@@ -967,7 +972,7 @@ function slotH(s,m,stack){const v=side(s),isMe=me.name&&names(v).includes(me.nam
   const lose=m&&m.no&&RESULTS[m.no]&&m[RESULTS[m.no]==='a'?'b':'a']===s;
   const c=v.bye?'bye':v.w?'tbd':isMe?'you':'';
   const label=v.bye?'–':v.w?'Winner of M'+v.n.slice(8):v.n;
-  const txt=stack&&!v.bye&&!v.w&&label.includes(' / ')?`<span class="two">${label.split(' / ').map(esc).join('<br>')}</span>`:`<span>${esc(label)}</span>`;
+  const txt=stack&&!v.bye&&!v.w&&label.includes(' / ')?`<span class="two">${label.split(' / ').map(x=>`<i>${esc(x)}</i>`).join('')}</span>`:`<span>${esc(label)}</span>`;
   const sc=m&&m.no&&SCORES[m.no],nt=m&&m.no&&!sc&&NOTES[m.no],g=sc?(s===m.a?sc[0]:sc[1]):nt&&!lose?nt:null;
   return `<div class="slot ${c}${lose?' lose':''}">${txt}<span class="rt">${v.s?`<span class="sd">${v.s}</span>`:''}${g!=null?`<b class="g${lose?'':' gw'}">${g}</b>`:''}</span></div>`}
 const full=m=>m.no?M[m.no]:m;
@@ -1034,7 +1039,7 @@ function draws(){
   /* bracket chart on every device; compact sizing on phones, doubles names stacked */
   if(portrait()){vdraw(e,R,dbl,meIn,mine);return}
   const sm=document.documentElement.dataset.device==='phone'||innerWidth<700,stack=dbl;
-  const avail=Math.max(600,$('v-draws').clientWidth-34),G=sm?26:34,CWf=sm?170:190,W=sm?(dbl?204:192):Math.max(170,Math.min(dbl?240:228,Math.floor((avail-CWf)/R.length)-G)),SH=stack?40:30,BH=SH*2+2,slot=BH+(sm?30:34),top=sm?36:40;
+  const avail=Math.max(600,$('v-draws').clientWidth-34),G=sm?26:34,CWf=sm?170:190,W=sm?(dbl?204:192):Math.max(170,Math.min(dbl?240:228,Math.floor((avail-CWf)/R.length)-G)),SH=stack?56:30,BH=SH*2+2,slot=BH+(sm?30:34),top=sm?36:40;
   const n=R[0].m.length,H=n*slot+top+10,CW=CWf,width=R.length*(W+G)+CW;
   let boxes='',lines='';
   R.forEach((rd,ri)=>{const x=ri*(W+G);boxes+=`<div class="rh r-${rd.r}" style="left:${x}px;width:${W}px">${RN[rd.r]}</div>`;const span=slot*n/rd.m.length;
@@ -1175,7 +1180,7 @@ function admin(){
   const played=Object.keys(RESULTS).length;
   $('v-admin').innerHTML=`<h2 class="hello">Admin</h2>
   <p class="shint">${played} of ${D.sched.length} matches played${SETTINGS.delay?` · running <b>${SETTINGS.delay} min late</b>`:''}${SETTINGS.announce?' · notice is live':''}. Every change here reaches all players straight away.</p>
-  <div class="seg glass pill" role="tablist" aria-label="Admin sections">${S.map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===adminTab}">${l}</button>`).join('')}</div>
+  <div class="seg glass pill admtabs" role="tablist" aria-label="Admin sections">${S.map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===adminTab}">${l}</button>`).join('')}</div>
   <div id="asec">${({scores:aScores,times:aTimes,notice:aNotice,info:aInfo,people:aPeople,log:aLog,data:aData})[adminTab]()}</div>`;
   restoreDrafts();segLens($('v-admin').querySelector('.seg'),'admin');
 }
@@ -1200,12 +1205,12 @@ function admH(m){const a=side(m.a),b=side(m.b);
   if(a.w||b.w)return `<div class="adm"><span>Score entry opens once ${a.w&&b.w?'M'+a.n.slice(8)+' and M'+b.n.slice(8)+' are':'M'+(a.w?a:b).n.slice(8)+' is'} played</span></div>`;
   const sc=SCORES[m.no]||['',''],r=RESULTS[m.no],lt=laterOf(m.no),ed=!r||EDIT.has(m.no);
   if(!ed)return `<div class="adm sc locked">
-    <span class="nm${r==='a'?' win':''}">${esc(short(a.n))}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='a'?esc(NOTES[m.no]):'–'):sc[0]}</b>
-    <span class="nm${r==='b'?' win':''}">${esc(short(b.n))}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='b'?esc(NOTES[m.no]):'–'):sc[1]}</b>
+    <span class="nm${r==='a'?' win':''}">${nmH(a.n)}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='a'?esc(NOTES[m.no]):'–'):sc[0]}</b>
+    <span class="nm${r==='b'?' win':''}">${nmH(b.n)}</span><b class="lk">${NOTES[m.no]&&!SCORES[m.no]?(r==='b'?esc(NOTES[m.no]):'–'):sc[1]}</b>
     <div class="act"><span class="saved">🔒 Saved${NOTES[m.no]?' · '+esc(NOTES[m.no]):''}${META[m.no]&&META[m.no].by?`<small class="by">by ${esc(whoShort(META[m.no].by))} · ${esc(whenTxt(META[m.no].at))}</small>`:''}</span>${lt?`<span>Locked: M${lt.no} already has a result. Clear that first to edit.</span>`:`<button type="button" class="ghost" data-act="edit" data-no="${m.no}">Edit</button>`}</div></div>`;
   return `<form class="adm sc${r?' editing':''}" data-act="score" data-no="${m.no}" autocomplete="off">
-    <label class="nm${r==='a'?' win':''}" for="sa${m.no}">${esc(short(a.n))}</label><input id="sa${m.no}" name="a" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[0]}" aria-label="Games won by ${esc(a.n)}">
-    <label class="nm${r==='b'?' win':''}" for="sb${m.no}">${esc(short(b.n))}</label><input id="sb${m.no}" name="b" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[1]}" aria-label="Games won by ${esc(b.n)}">
+    <label class="nm${r==='a'?' win':''}" for="sa${m.no}">${nmH(a.n)}</label><input id="sa${m.no}" name="a" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[0]}" aria-label="Games won by ${esc(a.n)}">
+    <label class="nm${r==='b'?' win':''}" for="sb${m.no}">${nmH(b.n)}</label><input id="sb${m.no}" name="b" type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="9" value="${sc[1]}" aria-label="Games won by ${esc(b.n)}">
     <div class="act"><button class="save">${r?'Save new score':'Save score'}</button>${r?`<button type="button" class="ghost" data-act="cancel" data-no="${m.no}">Cancel</button><button type="button" class="ghost" data-act="clear" data-no="${m.no}">Clear result</button>`:''}</div>
     <details class="wo"><summary>Walkover or retirement</summary><div class="wob">
       <select name="note" aria-label="Reason"><option value="W/O">Walkover (no-show)</option><option value="Ret.">Retired injured</option></select>
