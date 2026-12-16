@@ -720,6 +720,14 @@ const EV={MS:"Men's Singles",WS:"Women's Singles",MD:"Mixed Doubles",WD:"Women's
 const RN={R16:"Round of 16",QF:"Quarter-final",SF:"Semi-final",F:"Final"};
 const DATES={"Fri 18 Dec":"2026-12-18","Sat 19 Dec":"2026-12-19"};
 const $=id=>document.getElementById(id);
+/* auto-update: if a newer version of the portal has been uploaded, reload so every phone shows the same schedule */
+const BUILD='2026-12-16-1';
+async function checkBuild(){if(location.protocol==='file:'||document.hidden)return;
+  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([^']+)'/);
+    if(m&&m[1]!==BUILD)location.reload()}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkBuild()});
+setInterval(checkBuild,5*60*1000);setTimeout(checkBuild,4000);
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M={};D.sched.forEach(m=>{M[m.no]=m;m.t0=m.t;m.day0=m.day});
 const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m},toT=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
