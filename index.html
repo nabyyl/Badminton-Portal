@@ -721,7 +721,7 @@ const RN={R16:"Round of 16",QF:"Quarter-final",SF:"Semi-final",F:"Final"};
 const DATES={"Fri 18 Dec":"2026-12-18","Sat 19 Dec":"2026-12-19"};
 const $=id=>document.getElementById(id);
 /* auto-update: if a newer version of the portal has been uploaded, reload so every phone shows the same schedule */
-const BUILD='2026-12-17-1';
+const BUILD='2026-12-18-1';
 async function checkBuild(){if(location.protocol==='file:'||document.hidden)return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD)location.reload()}catch(_){}}
@@ -1164,18 +1164,22 @@ function infoEvent(){
    <section class="glass card evcard"><div class="lbl">Events</div><div class="ies">${ev}</div></section>
   </div>`;
 }
+let hideDone=(()=>{try{return localStorage.getItem('pcb-hide-done')==='1'}catch(_){return false}})();
 function sched(){
   const isMine=m=>me.name&&[...names(side(m.a)),...names(side(m.b))].includes(me.name);
   const when={"Fri 18 Dec":"4:00–6:00pm and 8:00–10:00pm","Sat 19 Dec":"9:00am–12:00pm and 1:00–4:30pm · finals 3:00–4:30pm · ceremony 4:30–5:00pm"};
   const days=Object.keys(DATES).map(d=>{let prev=null,out='';
     for(const m of D.sched.filter(x=>x.day===d).sort((x,y)=>ts(x)-ts(y))){const t=ts(m);
-      if(!onlyMine&&prev&&t-prev>15*6e4){const g=Math.round((t-prev)/6e4)-15,fr=fmt(new Date(prev+15*6e4).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Indian/Maldives'})),to=fmt(m.t);
+      if(!onlyMine&&!hideDone&&prev&&t-prev>15*6e4){const g=Math.round((t-prev)/6e4)-15,fr=fmt(new Date(prev+15*6e4).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Indian/Maldives'})),to=fmt(m.t);
         out+=`<div class="brk${g<60?' sm':''}">${g>=60?(d.startsWith('Fri')?'Break 6:00–8:00pm':'Lunch 12:00–1:00pm'):m.t0==='15:00'?`Break before the finals · ${fr}–${to}`:m.r==='F'?`${g}-minute gap between finals`:`Rest gap · ${fr}–${to}`}</div>`}prev=t;
       if(onlyMine&&!isMine(m))continue;
+      if(hideDone&&RESULTS[m.no])continue;
       out+=`<div class="sl1">${miniMatch(m,m.r==='F'?'★ Final':'Match '+m.no,isMine(m))}</div>`}
-    return `<section class="glass day"><h2>${d.replace('Fri','Friday').replace('Sat','Saturday')}</h2><div class="when">${when[d]}</div>${out||'<div class="empty">No matches for you this day.</div>'}</section>`}).join('');
-  $('v-sched').innerHTML=`<div class="tools">${me.name?`<label class="tog"><input type="checkbox" id="om"${onlyMine?' checked':''}>Only my matches</label>`:''}<span style="font-size:13px;color:var(--mute)">One court · 15-minute slots · ${D.sched.length} matches</span></div><div class="days">${days}</div>`;
+    return `<section class="glass day"><h2>${d.replace('Fri','Friday').replace('Sat','Saturday')}</h2><div class="when">${when[d]}</div>${out||`<div class="empty">${hideDone&&D.sched.some(x=>x.day===d&&RESULTS[x.no])?'All matches this day are completed.':'No matches for you this day.'}</div>`}</section>`}).join('');
+  const nDone=D.sched.filter(m=>RESULTS[m.no]).length;
+  $('v-sched').innerHTML=`<div class="tools"><label class="tog"><input type="checkbox" id="hd"${hideDone?' checked':''}>Hide completed${nDone?` (${nDone})`:''}</label>${me.name?`<label class="tog"><input type="checkbox" id="om"${onlyMine?' checked':''}>Only my matches</label>`:''}<span style="font-size:13px;color:var(--mute)">One court · 15-minute slots · ${D.sched.length} matches</span></div><div class="days">${days}</div>`;
   const om=$('om');if(om)om.onchange=()=>{onlyMine=om.checked;sched()};
+  $('hd').onchange=e=>{hideDone=e.target.checked;try{localStorage.setItem('pcb-hide-done',hideDone?'1':'0')}catch(_){}sched()};
 }
 /* ---------- organiser admin page ---------- */
 let adminTab='scores',scoreTab='todo';
